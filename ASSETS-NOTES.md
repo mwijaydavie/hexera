@@ -21,12 +21,13 @@ wordmark measurement, glass tokens and type sizes are exact.
 
 ## What is a stand-in
 
-These nine files are procedurally generated artwork in the same dimensions the source expects:
+These seven files are procedurally generated artwork in the same dimensions the source expects
+(look 01's two plates are photographs — see the next section):
 
 | File | Size | Slot |
 | --- | --- | --- |
-| `assets/img/a.webp` | 1440×960 | look 01, masked (model plate, alpha) |
-| `assets/img/b.webp` | 1440×960 | look 01, unmasked |
+| `assets/img/a.webp` | 1440×960 | look 01 — **real photograph** (see below) |
+| `assets/img/b.webp` | 1440×960 | look 01 unmask state — **real photograph** (see below) |
 | `assets/img/m-a.webp` | 1440×960 | look 02, masked |
 | `assets/img/m-b.webp` | 1440×960 | look 02, unmasked |
 | `assets/img/board.webp` | 544×2048 | board behind the model (alpha) |
@@ -37,12 +38,25 @@ These nine files are procedurally generated artwork in the same dimensions the s
 
 They keep the crop geometry, anchoring and hit-test boxes the reference uses, so every interaction
 (unmask trail, part tips, spec cards, look pager) works. They are clearly flat vector-style artwork,
-not photography, and are drawn against the same landmarks the reference plates were measured on:
-the goggles, balaclava, hood, shell, sling and board hit boxes all sit on the drawn pieces.
+not photography. The wordmark, peaks, route, pines, board, glass tokens and all HUD stay exactly
+where the source places them.
 
-The 1440×960 look plates put the figure at walking-out scale rather than the reference's
-full-bleed close-up, because a procedural shape only reads at that size. The wordmark, peaks,
-route, pines, board, glass tokens and all HUD stay exactly where the source places them.
+## Look 01 is a real photograph
+
+`a.webp` and `b.webp` are no longer vector stand-ins. They are AI-generated studio photographs
+(one model, two outfits: navy shell with amber goggles → high-gloss puffer with silver-blue goggles
+and a chest sling), cut out from the generated backdrop, given a transparent alpha channel and
+composed onto the 1440×960 plate so the figure sits where the layout expects it: hood top y 40,
+model centred at x 720, base at y ≈ 940.
+
+Each is recorded under a `generated` key in `assets.json` (bytes + SHA-256), and `build.mjs`
+verifies it exactly like the originals, so a half-written or wrong plate still fails the build.
+Look 02 (`m-a.webp`, `m-b.webp`) and the scenery stay as vector stand-ins for now.
+
+Because the model plates changed, the spec-card hit boxes were re-measured on the new plates
+(goggles, balaclava, hood, sling, puffer) and the kit leader-line targets moved to the real
+garment positions. `pieceAt()` converts a click through the model transform into plate pixels,
+so the boxes are written in plate coordinates once and stay correct at every tier scale.
 
 ## Restoring the originals
 
@@ -64,6 +78,9 @@ the original bytes or the recorded stand-in bytes, and prints which ones are in 
   land at x 59–1419 px, caps 96–355 px at 1440×900, matching the 40 px margin line the layout assumes.
 - The copy card (x 965–1400, y 676–845), the hint pill and the nav pill sit clear of the wordmark and
   of the figure at 1440×900, 390×844 and 1024×768 (tier P/S maths reproduced from `app.js`).
+- Every click hotspot was exercised in jsdom against the real plates: goggles, balaclava, hood,
+  sling and puffer open their own spec card in look 01; silver goggles, balaclava, hood, chest bag
+  and puffer do the same in look 02 (5/5 each).
 - Headless-browser screenshots were **not possible** in this sandbox: the Chromium builds reachable
   here lack system libraries (`libnspr4`, `libnss3`, `libxkbcommon`, `libGL`) and the package mirrors
   that carry them are blocked. The composites above were produced with ImageMagick + the exact geometry

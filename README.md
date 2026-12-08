@@ -1,6 +1,6 @@
 # hexera
 
-The FIRN ski-shell hero, built from the PrettySites kit and branded for **Altraware Technology**. The design, copy and motion are FIRN; the maker and the contact details are Altraware's real ones.
+The FIRN ski-shell hero, built from the PrettySites kit and branded for **Altraware Technology**. The design, copy and motion are FIRN; the maker and the contact details are Altraware's real ones. Look 01 is a real photograph of the model (see `ASSETS-NOTES.md`); look 02 and the scenery are still stand-in artwork.
 
 ```sh
 npm run assets   # verify/download the 12 managed files against assets.json
