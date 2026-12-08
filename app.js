@@ -406,7 +406,7 @@ void main(){
     anim($("#front"), [{ opacity: 0, transform: "translateY(60px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 160, easing: "cubic-bezier(.2,.8,.2,1)" });
     anim($("#board"), [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
     drawRoute();
-    const hud = [".logo", "nav", "#deco", "#g1", "#g2", ".tag:nth-of-type(1)", ".tag:nth-of-type(2)", ".tag:nth-of-type(3)", "#tags svg", ".peak", ".card", ".hint"];
+    const hud = [".logo", "nav", ".maker", "#deco", "#g1", "#g2", ".tag:nth-of-type(1)", ".tag:nth-of-type(2)", ".tag:nth-of-type(3)", "#tags svg", ".peak", ".card", ".hint"];
     hud.forEach((sel, i) => document.querySelectorAll(sel).forEach(el => {
       const dy = el.matches(".card, .hint") ? 14 : 8, fade = el.matches("nav");
       anim(el, fade ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: "none" }],
@@ -416,6 +416,16 @@ void main(){
     setTimeout(() => { ld.remove(); clearTimeout(failsafe); root.classList.add("done"); }, 700);
   }
 
+  // the maker strip is centred under the nav pill; hide it when the viewport is too narrow to hold it
+  // (JS clamp is (min, value, max) — the CSS centring is left alone)
+  function fitMaker() {
+    const m = document.querySelector(".maker"); if (!m) return;
+    const w = m.getBoundingClientRect().width || m.scrollWidth;
+    m.style.display = w > innerWidth - 24 ? "none" : "";
+  }
+
   addEventListener("resize", layout);
+  addEventListener("resize", fitMaker);
   layout();
+  fitMaker();
 })();

@@ -1,14 +1,21 @@
 # hexera
 
-Two experiences, one static build:
-
-- **Altraware Technology site** — seven pages (`index.html`, `services.html`, `work.html`, `platforms.html`, `pricing.html`, `process.html`, `contact.html`) built from `content/site.mjs`.
-- **FIRN** — the ski-shell hero study, kept unchanged at `firn.html` (`index.html` in the repo root).
+The FIRN ski-shell hero, built from the PrettySites kit and branded for **Altraware Technology**. The design, copy and motion are FIRN; the maker and the contact details are Altraware's real ones.
 
 ```sh
-node build.mjs            # build dist/ (site + firn.html)
-node tools/lint-pages.mjs # links, assets, headings, recorded facts
-npm run plates:services   # regenerate the service/project illustrations
+npm run assets   # verify/download the 12 managed files against assets.json
+npm run build    # build dist/, the whole site
 ```
 
-See `docs/altraware-site.md` for what is real, what is a stand-in, and what was tested.
+## Where Altraware appears
+
+| Slot | Content |
+| --- | --- |
+| Top-left logo pill | ALTRAWARE, links to https://altra.tanzaniareach.com/ |
+| Nav | Studio · Services · Work · Contact (the studio's real pages) |
+| Maker strip under the nav | +255 792 867 427 · altrawaretechnology@gmail.com · WhatsApp · Dar es Salaam |
+| Copy card | "Made by Altraware Technology" credit under the look title |
+| `<title>` / description / alt labels | name Altraware Technology as the maker |
+
+The FIRN collection, model looks, kit tags, specs, route and unmask interaction are unchanged. The nine
+photographic plates are stand-ins (see `ASSETS-NOTES.md`); the three fonts are the originals.
