@@ -174,6 +174,51 @@ function systems() {
   return P;
 }
 
+// ── work index plates: one motif each, tied together by the brand ribbon ──
+function workPlate(seed) {
+  const W = 800, H = 560, P = new Plate(W, H);
+  const dark = seed % 3 !== 0;
+  const ground = dark ? [0.07, 0.06, 0.11] : [0.955, 0.945, 0.925];
+  P.fill((x, y) => {
+    let c = mix(ground, mix(ground, VIOLET, 0.22), y / H);
+    c = mix(c, VIOLET, Math.exp(-(((x - 620) / 340) ** 2 + ((y - 80) / 260) ** 2)) * (dark ? 0.42 : 0.13));
+    return c;
+  });
+  const ink = dark ? [1, 1, 1] : [0.10, 0.09, 0.14];
+  const panel = dark ? [1, 1, 1] : [0.10, 0.09, 0.14];
+  // brand ribbon: a thick S-curve, the same gesture as the mark
+  P.over((x, y) => {
+    const t = clamp(0, (x - 40) / (W - 80), 1);
+    const cy = 300 + Math.sin(t * Math.PI * 1.35 + seed) * 120;
+    return Math.abs(y - cy) - (10 + 6 * Math.sin(t * Math.PI));
+  }, () => [...VIOLET, dark ? 0.85 : 0.7]);
+  const motif = seed % 4;
+  if (motif === 0) {           // stacked cards
+    for (let i = 0; i < 3; i++) P.over(rbox(150 + i * 18, 200 + i * 30, 120, 62, 14), () => [...panel, 0.10 + i * 0.05]);
+    P.over(rbox(180, 170, 70, 8, 4), () => [...ink, 0.75]);
+  } else if (motif === 1) {    // bars
+    for (let i = 0; i < 7; i++) {
+      const h = 24 + hash2(i, seed) * 120;
+      P.over(rbox(120 + i * 34, 400 - h, 10, h, 5), () => (i === 4 ? [...VIOLET, 1] : [...ink, 0.22 + i * 0.03]));
+    }
+    P.over(rbox(560, 210, 150, 90, 16), () => [...panel, 0.07]);
+    P.over(rbox(560, 330, 110, 8, 4), () => [...ink, 0.35]);
+  } else if (motif === 2) {    // dot grid + header
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
+      P.over(rbox(120 + c * 30, 180 + r * 30, 5, 5, 5), () => (hash2(r * 3, c * 5 + seed) > 0.78 ? [...VIOLET, 0.95] : [...ink, 0.18]));
+    }
+    P.over(rbox(120, 400, 110, 12, 6), () => [...ink, 0.55]);
+    P.over(rbox(120, 430, 70, 9, 4), () => [...ink, 0.25]);
+  } else {                     // type block + button
+    P.over(rbox(130, 200, 120, 16, 8), () => [...ink, 0.8]);
+    P.over(rbox(130, 236, 86, 16, 8), () => [...ink, 0.8]);
+    P.over(rbox(130, 272, 104, 16, 8), () => [...VIOLET, 1]);
+    P.over(rbox(140, 330, 52, 18, 9), () => [...panel, 0.85]);
+    P.over(rbox(600, 190, 110, 130, 18), () => [...panel, 0.08]);
+  }
+  return P;
+}
+
 // ── audio: waveform artwork for Audenic ──────────────────────────────────
 function audenic() {
   const W = 800, H = 560, P = new Plate(W, H);
@@ -196,5 +241,6 @@ const jobs = [
   ['plate-apps.webp', apps, 88],
   ['plate-systems.webp', systems, 88],
   ['plate-audenic.webp', audenic, 88],
+  ...Array.from({ length: 8 }, (_, i) => [`work-${i + 1}.webp`, () => workPlate(i + 1), 86]),
 ];
 for (const [f, fn, q] of jobs) fn().save(f, q);

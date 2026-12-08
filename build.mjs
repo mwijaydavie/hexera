@@ -30,7 +30,7 @@ const arrow = '<span class="arw" aria-hidden="true">↗</span>';
 /* ── shell ────────────────────────────────────────────────────────────── */
 
 function navBar(active) {
-  const links = C.nav.map(([href, label]) =>
+  const links = C.nav.filter(([href]) => href !== 'firn.html').map(([href, label]) =>
     `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `
 <nav class="nav" aria-label="Primary">
@@ -40,6 +40,12 @@ function navBar(active) {
       <span>altraware</span>
     </a>
     <div class="nav-links">${links}</div>
+    <details class="nav-more">
+      <summary>Menu</summary>
+      <div class="nav-more-panel">
+        ${C.nav.map(([href, label, sub]) => `<a href="${href}"${href === active ? ' aria-current="page"' : ''}><span>${label}</span><small>${sub}</small></a>`).join('')}
+      </div>
+    </details>
     <a class="btn btn-solid btn-sm cta" href="contact.html">Start a project ${arrow}</a>
   </div>
 </nav>`;
@@ -61,8 +67,7 @@ function footer() {
       </div>
       <div>
         <h4>Pages</h4>
-        <ul>${C.nav.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
-          <li><a href="firn.html">FIRN studio study</a></li></ul>
+        <ul>${C.nav.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
       </div>
       <div>
         <h4>Get in touch</h4>
@@ -86,6 +91,7 @@ function footer() {
     <div class="footer-base">
       <span>© <span id="yr">2026</span> ${s.name} · ${s.city}, Tanzania</span>
       <span>Kiswahili &amp; English · ${s.hours}</span>
+      <span>Design &amp; build · ${s.name}</span>
     </div>
   </div>
 </footer>`;
@@ -101,6 +107,19 @@ function layout({ title, desc, active, body, pageClass = '', scripts = ['js/site
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#f4f1ea">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
+<meta name="author" content="Altraware Technology">
+<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Altraware Technology',
+    description: 'Websites, mobile apps and business systems built in Dar es Salaam, Tanzania.',
+    email: C.site.email,
+    telephone: C.site.phone,
+    address: { '@type': 'PostalAddress', addressLocality: 'Dar es Salaam', addressCountry: 'TZ' },
+    areaServed: 'Tanzania',
+    openingHours: 'Mo-Sa 08:00-18:00',
+    sameAs: [C.site.source],
+  })}</script>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">

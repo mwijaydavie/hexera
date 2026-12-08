@@ -29,6 +29,7 @@ export const nav = [
   ['pricing.html', 'Pricing', 'Bei & estimator'],
   ['process.html', 'Process', 'Njia yetu'],
   ['contact.html', 'Contact', 'Wasiliana'],
+  ['firn.html', 'FIRN', 'Studio study'],
 ];
 
 export const services = [
