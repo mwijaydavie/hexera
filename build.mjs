@@ -5,8 +5,9 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 // Copies index.html, app.js, the font licences and every asset into dist/.
-// Assets are verified against assets.json (original reference bytes, or the stand-in
-// bytes recorded when the host was unreachable), so a half-written file fails the build.
+// Assets are verified against assets.json (original reference bytes, the stand-in bytes
+// recorded when the host was unreachable, or the generated plate recorded in the same
+// file), so a half-written file fails the build.
 const assets = JSON.parse(await readFile(new URL('./assets.json', import.meta.url), 'utf8'));
 for (const asset of assets) {
   assert.match(asset.file, /^assets\/[a-z0-9/._-]+$/);
@@ -15,8 +16,10 @@ for (const asset of assets) {
   const sha = createHash('sha256').update(data).digest('hex');
   const original = data.length === asset.bytes && sha === asset.sha256;
   const standin = asset.standin && data.length === asset.standin.bytes && sha === asset.standin.sha256;
-  assert.ok(original || standin, 'Asset does not match assets.json (re-run npm run assets or npm run plates): ' + asset.file);
-  if (!original) console.warn('stand-in asset in use: ' + asset.file);
+  const generated = asset.generated && data.length === asset.generated.bytes && sha === asset.generated.sha256;
+  assert.ok(original || standin || generated, 'Asset does not match assets.json (re-run npm run assets or npm run plates): ' + asset.file);
+  if (generated) console.log('generated plate in use: ' + asset.file);
+  else if (!original) console.warn('stand-in asset in use: ' + asset.file);
 }
 
 await rm(new URL('dist/', import.meta.url), { recursive: true, force: true });

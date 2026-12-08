@@ -37,10 +37,11 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/a.webp",
     "bytes": 145972,
     "sha256": "3ebe6a42d52bfa988496be717eac3f45b28bbcc85d52b5d706fba89c5d2ee87a",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
-    "standin": {
-      "bytes": 27682,
-      "sha256": "3642d8a60cff5c3471a1e47754647e0e001e783f51aeb380bc6ec1c5471c5cf3"
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
+    "generated": {
+      "bytes": 57324,
+      "sha256": "870ef693c219a725f7b388dec003f240ea10fbc9d1da409641aabbb6706b72c9",
+      "what": "AI-generated studio photograph, cut out and composed onto the 1440x960 plate"
     }
   },
   {
@@ -48,10 +49,11 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/b.webp",
     "bytes": 142338,
     "sha256": "c406145476705b73e624b254606540eb022841e90e7f9de1234a58bee2e3f3a5",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
-    "standin": {
-      "bytes": 28970,
-      "sha256": "be5b76a1442871d9153858eed52b60fd1260b484fc4c38cf51b0933c9069b3fd"
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
+    "generated": {
+      "bytes": 87038,
+      "sha256": "eaa452667586af76d88b6fca6268248d26323d4980d4242f94ab7ff008c3b6d5",
+      "what": "AI-generated studio photograph, cut out and composed onto the 1440x960 plate"
     }
   },
   {
@@ -59,7 +61,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/board.webp",
     "bytes": 201872,
     "sha256": "871cc5d158f5c4711c1edbd6df0517508a9748e3611afed1955875b63debd287",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 18678,
       "sha256": "754c3babb73029430c8f9e8e5f38000b06cb277e7775a1c7600a76ea0d13a7f1"
@@ -70,7 +72,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/board2.webp",
     "bytes": 161540,
     "sha256": "99ba17330db426f01fe25b1f283471479aa947c7b02fead0145be1df785073b0",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 15320,
       "sha256": "2ae9b48035da067898d3dbf2b768bab8943cddcfa3b6feaba6ba714d41d30cd8"
@@ -81,7 +83,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/clouds.webp",
     "bytes": 343576,
     "sha256": "6d0aef1fbf238adec8d76a157583456d8c2ceb2079040304863ae3a952b6fbee",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 102222,
       "sha256": "768fa90e3694c81a33b6c0cdcea356d79dd55ca9f802d902db92991e8eac990c"
@@ -92,7 +94,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/m-a.webp",
     "bytes": 133438,
     "sha256": "4dae2e1f7939b0fdede4548aee29824b1f22d288191f13ddabce27553dcefd85",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 30072,
       "sha256": "f1730576a40341d996611210b77264960846d8645213dab6df64e24732263011"
@@ -103,7 +105,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/m-b.webp",
     "bytes": 132208,
     "sha256": "b31ea0fe65ae7bf7168480f4f07d7caebd35938b0da5a780f858d50fd1373f52",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 32766,
       "sha256": "98e5f94737f4caf6fd4197e8bffb7e31b9e445233aac8c1f5dff2b937c366b4f"
@@ -114,7 +116,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/mountains.webp",
     "bytes": 479610,
     "sha256": "c943917649ce7473b09ea69e5084927d4dbe7a9adb7cedbdf3f71a649afdbfc3",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 27092,
       "sha256": "1fe1ba86f3703cbce4319bc758a3b6dc4c88e69762129411c78fc033de068998"
@@ -125,7 +127,7 @@
     "url": "https://media.prettysites.io/products/firn/v1/assets/img/mtn-front.webp",
     "bytes": 287036,
     "sha256": "1d269dfa3c5255501367da1006d898d22193b71a5bbb354f50964ae7e456e061",
-    "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
+    "origin": "original media.prettysites.io (unreachable from this environment — see ASSETS-NOTES.md)",
     "standin": {
       "bytes": 52676,
       "sha256": "9550ed1e1c0afe5a26aeb5160c109a2d2ca63ec9107b29c19509dfff92eed71d"

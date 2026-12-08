@@ -238,32 +238,40 @@ void main(){
   const LOOKS = [
     // part boxes measured on the cut-out plates (image px × 0.9375, y + 32)
     { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 24%", eb: "Fresh snow line", h1: "Built for the whiteout<br>Worn every run",
-      tags: ["FRN 01 · Puff hood", "FRN 02 · Puffer + sling", "FRN 03 · Board"], to: ["545,300", "492,560", "1178,560"],
+      tags: ["FRN 01 · Puff hood", "FRN 02 · Puffer + sling", "FRN 03 · Board"], to: ["760,182", "598,532", "1178,560"],
       pieces: [
-        { name: "MIRROR GOGGLE", hit: (x, y) => inR(x, y, 600, 840, 165, 280), specs: ["Orange mirror lens for flat light", "Frameless wide view", "Lens swaps in seconds"] },
-        { name: "KNIT BALACLAVA", hit: (x, y) => inR(x, y, 635, 805, 280, 372), specs: ["Merino blend knit", "Breathes on the climb", "Folds down to a neck tube"] },
-        { name: "PUFF HOOD", hit: (x, y) => inEl(x, y, 718, 232, 215, 205), specs: ["Insulated, fits over a helmet", "Soft glossy shell", "Glove-friendly cord locks"] },
-        { name: "CHEST SLING", hit: (x, y) => inR(x, y, 750, 970, 640, 870) || inR(x, y, 560, 780, 440, 640), specs: ["Water-resistant body", "Fits phone, pass and snacks", "One-hand buckle release"] },
+        // boxes measured on the real 1440x960 plate: goggles 618-832 x 148-218, knit 625-805 x 212-280,
+    // hood 560-890 x 40-300, sling 548-668 x 415-605 (strap up to the shoulder)
+        { name: "MIRROR GOGGLE", hit: (x, y) => inR(x, y, 618, 832, 148, 218), specs: ["Orange mirror lens for flat light", "Frameless wide view", "Lens swaps in seconds"] },
+        { name: "KNIT BALACLAVA", hit: (x, y) => inR(x, y, 625, 805, 212, 280), specs: ["Merino blend knit", "Breathes on the climb", "Folds down to a neck tube"] },
+        { name: "PUFF HOOD", hit: (x, y) => inEl(x, y, 725, 168, 168, 132), specs: ["Insulated, fits over a helmet", "Soft glossy shell", "Glove-friendly cord locks"] },
+        { name: "CHEST SLING", hit: (x, y) => inR(x, y, 548, 668, 415, 605) || inR(x, y, 590, 700, 330, 430), specs: ["Water-resistant body", "Fits phone, pass and snacks", "One-hand buckle release"] },
         { name: "ALL-MOUNTAIN BOARD", hit: BOARD_HIT, specs: ["Directional powder shape", "Sintered base", "Quick-strap bindings"] },
-        { name: "GLOSS PUFFER", hit: (x, y) => y > 372 && x > 252 && x < 1136 && inEl(x, y, 694, 960, 500, 640), specs: ["High-gloss ripstop face", "Plump quilted channels", "Two-way front zip"] },
+        { name: "GLOSS PUFFER", hit: (x, y) => y > 430 && x > 300 && x < 700 && !inR(x, y, 548, 668, 415, 605), specs: ["High-gloss ripstop face", "Plump quilted channels", "Two-way front zip"] },
       ] },
     { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 21%", eb: "Deep powder line", h1: "Built for the deep days<br>Worn every lift",
-      tags: ["FRN 04 · Puff hood", "FRN 05 · Puffer + bag", "FRN 06 · Board"], to: ["545,300", "492,560", "1178,560"],
+      tags: ["FRN 04 · Puff hood", "FRN 05 · Puffer + bag", "FRN 06 · Board"], to: ["770,207", "700,602", "1178,560"],
       pieces: [
-        { name: "SILVER MIRROR GOGGLE", hit: (x, y) => inR(x, y, 620, 825, 140, 250), specs: ["Silver-blue mirror for bright sun", "Frameless wide view", "Lens swaps in seconds"] },
-        { name: "KNIT BALACLAVA", hit: (x, y) => inR(x, y, 650, 800, 250, 335), specs: ["Merino blend knit", "Breathes on the climb", "Folds down to a neck tube"] },
-        { name: "PUFF HOOD", hit: (x, y) => inEl(x, y, 714, 230, 245, 200), specs: ["Insulated, fits over a helmet", "Soft glossy shell", "Glove-friendly cord locks"] },
-        { name: "CHEST BAG", hit: (x, y) => inR(x, y, 715, 995, 570, 770) || inR(x, y, 560, 740, 420, 600), specs: ["Water-resistant body", "Fits phone and pass", "One-hand buckle release"] },
+    // measured on the puffer plate: goggles 628-832 x 138-232, knit 648-800 x 228-302,
+    // hood 600-900 x 40-330, bag 560-880 x 400-735 (strap reaches the shoulder)
+        { name: "SILVER MIRROR GOGGLE", hit: (x, y) => inR(x, y, 628, 832, 138, 232), specs: ["Silver-blue mirror for bright sun", "Frameless wide view", "Lens swaps in seconds"] },
+        { name: "KNIT BALACLAVA", hit: (x, y) => inR(x, y, 648, 800, 228, 302), specs: ["Merino blend knit", "Breathes on the climb", "Folds down to a neck tube"] },
+        { name: "PUFF HOOD", hit: (x, y) => inEl(x, y, 750, 185, 152, 145), specs: ["Insulated, fits over a helmet", "Soft glossy shell", "Glove-friendly cord locks"] },
+        { name: "CHEST BAG", hit: (x, y) => inR(x, y, 560, 880, 400, 735) || inR(x, y, 760, 900, 300, 430), specs: ["Water-resistant body", "Fits phone and pass", "One-hand buckle release"] },
         { name: "POWDER BOARD", hit: BOARD_HIT, specs: ["Swallowtail for float", "Tapered directional shape", "Quick-strap bindings"] },
-        { name: "GLOSS PUFFER", hit: (x, y) => y > 335 && x > 324 && x < 1089 && inEl(x, y, 706, 960, 480, 640), specs: ["Liquid-sheen quilted shell", "Synthetic fill", "Packs into its own pocket"] },
+        { name: "GLOSS PUFFER", hit: (x, y) => y > 420 && x > 300 && x < 700 && !inR(x, y, 560, 880, 400, 735), specs: ["Liquid-sheen quilted shell", "Synthetic fill", "Packs into its own pocket"] },
       ] },
   ];
   let look = 0, PIECES = LOOKS[0].pieces;
   const toFrame = e => [(e.clientX - fx) / s, (e.clientY - fy) / s];
   const pieceAt = e => {
     const [x, y] = toFrame(e);
-    const [modelX, modelY] = scaleModelPoint(x, y, 1 / modelScale);
-    return PIECES.find(piece => piece.hit === BOARD_HIT ? piece.hit(x, y) : piece.hit(modelX, modelY));
+    // the plate is painted at scaleModelPoint(0, MT, modelScale) and scaled by modelScale, so a
+    // click maps to plate pixels through the opposite transform. The boxes are measured on the
+    // 1440x960 plates, which keeps them independent of the tier (.87 / .90).
+    const ml = 720 * (1 - modelScale), mt = 900 - (900 - MT) * modelScale;
+    const plateX = (x - ml) / modelScale, plateY = (y - mt) / modelScale;
+    return PIECES.find(piece => piece.hit === BOARD_HIT ? piece.hit(x, y) : piece.hit(plateX, plateY));
   };
   const overHud = e => e.target.closest && e.target.closest(".card, .hint, nav, .logo");
 
