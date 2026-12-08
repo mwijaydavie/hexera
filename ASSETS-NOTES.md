@@ -68,3 +68,8 @@ the original bytes or the recorded stand-in bytes, and prints which ones are in 
   here lack system libraries (`libnspr4`, `libnss3`, `libxkbcommon`, `libGL`) and the package mirrors
   that carry them are blocked. The composites above were produced with ImageMagick + the exact geometry
   from `app.js`, so live WebGL, the swipe/pager transitions and hover tips are untested in a browser.
+
+`docs/preview-desktop.webp` and `docs/preview-mobile.webp` are geometry-accurate composites of the
+scene layers (wordmark outlines rendered from the real font, all plates, the model and board at the
+boxes `app.js` computes). They are not screenshots: HUD pills, the route animation and the WebGL
+trail are not part of them.
