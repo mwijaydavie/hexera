@@ -18,8 +18,8 @@
   const toLayer = ([x, y]) => [x * LS, y * LS];
   const imgToFrame = ([x, y]) => [x * LS + LX, y * LS + LY];
   // fictional peaks for the fictional brand; summits measured on assets/src/mountains-key.png
-  const PEAKS = [{ at: [390, 320], name: "Firnspitze", m: "3 412 m", side: "left" }, { at: [1420, 308], name: "Weisskamm", m: "3 108 m" }];
-  // climb from the valley up the left face to Firnspitze, along the ridge behind the model and the board, up to Weisskamm
+  const PEAKS = [{ at: [390, 320], name: "Kibo · Kilimanjaro", m: "5 895 m", side: "left" }, { at: [1420, 308], name: "Mawenzi", m: "5 149 m" }];
+  // climb from the valley up the left face to Kibo, along the ridge behind the model and the board, up to Mawenzi
   // (the climb stays left of the kit tags: x < 262 below y 400)
   const ROUTE = [[96, 470], [150, 438], [205, 405], [250, 372], [300, 345], [348, 330], [390, 322], [520, 330], [620, 390], [780, 418], [950, 430], [1120, 420], [1260, 380], [1350, 336], [1420, 308]];
   function buildRoute() {
@@ -237,29 +237,29 @@ void main(){
   const BOARD_HIT = (x, y) => inR(x, y, 958, 1220, 332, 450) || inR(x, y, 1110, 1220, 450, 900);   // board above the shoulder and beside the arm
   const LOOKS = [
     // part boxes measured on the cut-out plates (image px × 0.9375, y + 32)
-    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 24%", eb: "Fresh snow line", h1: "Built for the whiteout<br>Worn every run",
-      tags: ["FRN 01 · Puff hood", "FRN 02 · Puffer + sling", "FRN 03 · Board"], to: ["760,182", "598,532", "1178,560"],
+    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 24%", eb: "Msimu wa theluji", h1: "Imejengwa kwa theluji<br>Ya Kilimanjaro",
+      tags: ["FRN 01 · Kofia nene", "FRN 02 · Koti + mkoba", "FRN 03 · Bodi"], to: ["760,182", "598,532", "1178,560"],
       pieces: [
         // boxes measured on the real 1440x960 plate: goggles 618-832 x 148-218, knit 625-805 x 212-280,
     // hood 560-890 x 40-300, sling 548-668 x 415-605 (strap up to the shoulder)
-        { name: "MIRROR GOGGLE", hit: (x, y) => inR(x, y, 618, 832, 148, 218), specs: ["Orange mirror lens for flat light", "Frameless wide view", "Lens swaps in seconds"] },
-        { name: "KNIT BALACLAVA", hit: (x, y) => inR(x, y, 625, 805, 212, 280), specs: ["Merino blend knit", "Breathes on the climb", "Folds down to a neck tube"] },
-        { name: "PUFF HOOD", hit: (x, y) => inEl(x, y, 725, 168, 168, 132), specs: ["Insulated, fits over a helmet", "Soft glossy shell", "Glove-friendly cord locks"] },
-        { name: "CHEST SLING", hit: (x, y) => inR(x, y, 548, 668, 415, 605) || inR(x, y, 590, 700, 330, 430), specs: ["Water-resistant body", "Fits phone, pass and snacks", "One-hand buckle release"] },
-        { name: "ALL-MOUNTAIN BOARD", hit: BOARD_HIT, specs: ["Directional powder shape", "Sintered base", "Quick-strap bindings"] },
-        { name: "GLOSS PUFFER", hit: (x, y) => y > 430 && x > 300 && x < 700 && !inR(x, y, 548, 668, 415, 605), specs: ["High-gloss ripstop face", "Plump quilted channels", "Two-way front zip"] },
+        { name: "MIWANI YA KIOO", hit: (x, y) => inR(x, y, 618, 832, 148, 218), specs: ["Kioo cha orange kwa mwanga hafifu", "Uso mpana bila fremu", "Hubadilisha kioo kwa sekunde"] },
+        { name: "BARAKLAVA YA KNIT", hit: (x, y) => inR(x, y, 625, 805, 212, 280), specs: ["Knit ya merino", "Hupitisha hewa wakati wa kupanda", "Hukunjwa kuwa kola"] },
+        { name: "KOFIA NENE", hit: (x, y) => inEl(x, y, 725, 168, 168, 132), specs: ["Ina joto, inatoshea juu ya helmeti", "Shell laini inayong'aa", "Vifungo vinavyofungika na glavu"] },
+        { name: "MKOBA WA KIFUANI", hit: (x, y) => inR(x, y, 548, 668, 415, 605) || inR(x, y, 590, 700, 330, 430), specs: ["Kifuko kinachostahimili maji", "Inatoshea simu, pasi na vitafunio", "Hufunga kwa mkono mmoja"] },
+        { name: "BODI YA MLIMA", hit: BOARD_HIT, specs: ["Umbo la theluji iliyolala", "Msingi wa sintered", "Vifungo vya haraka"] },
+        { name: "KOTI LA GLOSS", hit: (x, y) => y > 430 && x > 300 && x < 700 && !inR(x, y, 548, 668, 415, 605), specs: ["Uso wa ripstop unaong'aa", "Mishono mipana ya joto", "Zip ya mbele pande mbili"] },
       ] },
-    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 21%", eb: "Deep powder line", h1: "Built for the deep days<br>Worn every lift",
-      tags: ["FRN 04 · Puff hood", "FRN 05 · Puffer + bag", "FRN 06 · Board"], to: ["770,207", "700,602", "1178,560"],
+    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 21%", eb: "Njia ya vumbi la theluji", h1: "Kwa siku za theluji nene<br>Kwa kila mteremko",
+      tags: ["FRN 04 · Kofia nene", "FRN 05 · Koti + mkoba", "FRN 06 · Bodi"], to: ["770,207", "700,602", "1178,560"],
       pieces: [
     // measured on the puffer plate: goggles 628-832 x 138-232, knit 648-800 x 228-302,
     // hood 600-900 x 40-330, bag 560-880 x 400-735 (strap reaches the shoulder)
-        { name: "SILVER MIRROR GOGGLE", hit: (x, y) => inR(x, y, 628, 832, 138, 232), specs: ["Silver-blue mirror for bright sun", "Frameless wide view", "Lens swaps in seconds"] },
-        { name: "KNIT BALACLAVA", hit: (x, y) => inR(x, y, 648, 800, 228, 302), specs: ["Merino blend knit", "Breathes on the climb", "Folds down to a neck tube"] },
-        { name: "PUFF HOOD", hit: (x, y) => inEl(x, y, 750, 185, 152, 145), specs: ["Insulated, fits over a helmet", "Soft glossy shell", "Glove-friendly cord locks"] },
-        { name: "CHEST BAG", hit: (x, y) => inR(x, y, 560, 880, 400, 735) || inR(x, y, 760, 900, 300, 430), specs: ["Water-resistant body", "Fits phone and pass", "One-hand buckle release"] },
-        { name: "POWDER BOARD", hit: BOARD_HIT, specs: ["Swallowtail for float", "Tapered directional shape", "Quick-strap bindings"] },
-        { name: "GLOSS PUFFER", hit: (x, y) => y > 420 && x > 300 && x < 700 && !inR(x, y, 560, 880, 400, 735), specs: ["Liquid-sheen quilted shell", "Synthetic fill", "Packs into its own pocket"] },
+        { name: "MIWANI YA FEDHA", hit: (x, y) => inR(x, y, 628, 832, 138, 232), specs: ["Kioo cha fedha-bluu kwa jua kali", "Uso mpana bila fremu", "Hubadilisha kioo kwa sekunde"] },
+        { name: "BARAKLAVA YA KNIT", hit: (x, y) => inR(x, y, 648, 800, 228, 302), specs: ["Knit ya merino", "Hupitisha hewa wakati wa kupanda", "Hukunjwa kuwa kola"] },
+        { name: "KOFIA NENE", hit: (x, y) => inEl(x, y, 750, 185, 152, 145), specs: ["Ina joto, inatoshea juu ya helmeti", "Shell laini inayong'aa", "Vifungo vinavyofungika na glavu"] },
+        { name: "MKOBA WA KIFUANI", hit: (x, y) => inR(x, y, 560, 880, 400, 735) || inR(x, y, 760, 900, 300, 430), specs: ["Kifuko kinachostahimili maji", "Inatoshea simu na pasi", "Hufunga kwa mkono mmoja"] },
+        { name: "BODI YA THELUJI", hit: BOARD_HIT, specs: ["Mkia wa mbayuwayu kuelea", "Umbo jembamba la mwelekeo", "Vifungo vya haraka"] },
+        { name: "KOTI LA GLOSS", hit: (x, y) => y > 420 && x > 300 && x < 700 && !inR(x, y, 560, 880, 400, 735), specs: ["Shell inayong'aa kama maji", "Jazofu la sintetiki", "Hujipinda ndani ya mfuko wake"] },
       ] },
   ];
   let look = 0, PIECES = LOOKS[0].pieces;
@@ -325,7 +325,8 @@ void main(){
     const L = LOOKS[i]; look = i; PIECES = L.pieces;
     imgA.src = L.a; $("#board img").src = L.board;
     card.querySelector(".ebt").textContent = L.eb; card.querySelector("h1").innerHTML = L.h1;
-    $("#hintT").textContent = `Move over ${i ? "his" : "her"} face to unmask`;
+    // the model is a woman in both looks, so the Kiswahili hint does not need to change with the look
+    $("#hintT").textContent = "Pitisha kidole usoni kufichua";
     document.querySelectorAll(".tag").forEach((t, j) => { t.textContent = L.tags[j]; t.dataset.to = L.to[j]; });
     const demo = $(".hint .demo"); demo.style.setProperty("--ta", `url(${L.a})`); demo.style.setProperty("--tb", `url(${L.b})`); demo.style.setProperty("--tp", L.thumb);
     $("#pagerN").textContent = String(i + 1).padStart(2, "0");
@@ -333,10 +334,11 @@ void main(){
     tctx.globalCompositeOperation = "source-over"; tctx.fillStyle = "#000"; tctx.fillRect(0, 0, TW, TH); prev = null; draw();
     drawLeaders(); closeSpec();
   }
-  async function go(dir) {
+  async function go(dir, want) {
     if (switching) return;
+    const n = want ?? (look + dir + LOOKS.length) % LOOKS.length;
+    if (n === look) return;
     switching = true;
-    const n = (look + dir + LOOKS.length) % LOOKS.length;
     await Promise.all([lookImgs[n].a.decode(), lookImgs[n].b.decode()]).catch(() => {});
     if (reduced) { applyLook(n); switching = false; return; }
     const parts = [[modelBox, 90], [$("#board"), 160], [card.querySelector("h1"), 30], [card.querySelector(".ebt"), 30], [$("#tags"), 50]];
@@ -349,6 +351,8 @@ void main(){
     switching = false;
   }
   document.querySelectorAll(".pager button").forEach(b => b.addEventListener("click", () => go(+b.dataset.dir)));
+  // nav: Mlima / Njia jump to a look (same transition as the pager)
+  document.querySelectorAll("nav a[data-look]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(0, +a.dataset.look); }));
   addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); });
   // swipe (touch) or drag (mouse): a quick, mostly horizontal stroke; slow strokes keep unmasking
   let sx0 = 0, sy0 = 0, st0 = 0;
