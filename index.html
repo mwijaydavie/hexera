@@ -118,6 +118,10 @@ nav { position: absolute; left: 50%; top: max(12px, calc(18 * var(--u))); transf
 nav a { color: var(--ink); text-decoration: none; font-size: max(11px, calc(11 * var(--u))); padding: 8px 0; }
 nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
 .tier-P nav { left: auto; right: 16px; transform: none; gap: 16px; }
+/* short landscape (S): the card moves to the left column, so the nav can stay centred */
+.tier-S nav { gap: 14px; } .tier-S nav a:not(:last-child) { display: none; }
+.tier-S .maker { left: auto; right: 12px; top: auto; bottom: 12px; transform: none; max-width: calc(100vw - var(--colw) - 36px); flex-wrap: wrap; justify-content: flex-end; }
+.tier-S .maker .sep { display: none; }
 .tier-P nav a:not(:last-child) { display: none; }          /* one nav link on phones, not four */
 /* phones: the card, hint, logo and nav own the top of the screen, so the contacts become a slim
    footer bar along the bottom edge, with the email wrapped onto its own centred line. */
