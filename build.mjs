@@ -23,7 +23,9 @@ for (const asset of assets) {
 }
 
 await rm(new URL('dist/', import.meta.url), { recursive: true, force: true });
-for (const file of ['index.html', 'app.js', 'OFL-anybody.txt', 'OFL-bricolagegrotesque.txt', 'OFL-instrumentsans.txt', ...assets.map(item => item.file)]) {
+// site furniture: icons, the share card, the manifest and the crawler files
+const site = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og.jpg', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml'];
+for (const file of ['index.html', 'app.js', 'OFL-anybody.txt', 'OFL-bricolagegrotesque.txt', 'OFL-instrumentsans.txt', ...site, ...assets.map(item => item.file)]) {
   const destination = new URL('dist/' + file, import.meta.url);
   await mkdir(dirname(fileURLToPath(destination)), { recursive: true });
   await copyFile(new URL(file, import.meta.url), destination);

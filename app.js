@@ -262,6 +262,8 @@ void main(){
         { name: "KOTI LA GLOSS", hit: (x, y) => y > 420 && x > 300 && x < 700 && !inR(x, y, 560, 880, 400, 735), specs: ["Shell inayong'aa kama maji", "Jazofu la sintetiki", "Hujipinda ndani ya mfuko wake"] },
       ] },
   ];
+  // ?look=2 opens the second outfit, so a shared URL can point at it
+  const wantLook = Math.min(LOOKS.length - 1, Math.max(0, (parseInt(new URLSearchParams(location.search).get("look"), 10) || 1) - 1));
   let look = 0, PIECES = LOOKS[0].pieces;
   const toFrame = e => [(e.clientX - fx) / s, (e.clientY - fy) / s];
   const pieceAt = e => {
@@ -330,6 +332,8 @@ void main(){
     document.querySelectorAll(".tag").forEach((t, j) => { t.textContent = L.tags[j]; t.dataset.to = L.to[j]; });
     const demo = $(".hint .demo"); demo.style.setProperty("--ta", `url(${L.a})`); demo.style.setProperty("--tb", `url(${L.b})`); demo.style.setProperty("--tp", L.thumb);
     $("#pagerN").textContent = String(i + 1).padStart(2, "0");
+    try { const u = new URL(location.href); if (i) u.searchParams.set("look", String(i + 1)); else u.searchParams.delete("look");
+      history.replaceState(null, "", u); } catch {}
     if (gl) setTextures(lookImgs[i].a, lookImgs[i].b);
     tctx.globalCompositeOperation = "source-over"; tctx.fillStyle = "#000"; tctx.fillRect(0, 0, TW, TH); prev = null; draw();
     drawLeaders(); closeSpec();
@@ -388,6 +392,7 @@ void main(){
   Promise.all([imgA.decode(), imgB.decode(), document.fonts.load('800 100px "Bricolage"'), document.fonts.load('600 12px "Instrument"'), document.fonts.ready, wait(reduced ? 0 : 420)])
     .catch(() => {})
     .then(async () => {
+      if (wantLook) applyLook(wantLook);
       measureInk(); layout(); buildRoute();
       if (reduced) drawRoute();
       try { if (!reduced && initGL(imgA, imgB)) modelBox.classList.add("gl"); } catch (err) { console.warn(err); }
