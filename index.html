@@ -107,10 +107,9 @@ html.done #wm .band { opacity: 1; }
   font-size: max(9.5px, calc(9.5 * var(--u))); letter-spacing: .1em; white-space: nowrap; }
 .maker a b { font-weight: 700; letter-spacing: .04em; }
 .maker a i { font-style: normal; width: 5px; height: 5px; border-radius: 50%; background: var(--acc); flex: none; }
-.maker a:hover, .maker a:focus-visible { background: var(--acc); color: #fff; outline: none; }
+.maker a:hover, .maker a:focus-visible { background: var(--ink); color: #fff; outline: none; }   /* navy, not accent: white on the accent is only 3.1:1 */
 .maker a:hover i, .maker a:focus-visible i { background: #fff; }
 .maker .sep { width: 1px; height: 12px; background: rgba(11, 26, 46, .18); }
-.tier-S .maker, .tier-P .maker { display: none; }
 @media (prefers-reduced-motion: reduce) { .maker { transition: none; } }
 
 nav { position: absolute; left: 50%; top: max(12px, calc(18 * var(--u))); transform: translateX(-50%); display: flex; align-items: center; z-index: 5;
@@ -119,6 +118,17 @@ nav { position: absolute; left: 50%; top: max(12px, calc(18 * var(--u))); transf
 nav a { color: var(--ink); text-decoration: none; font-size: max(11px, calc(11 * var(--u))); padding: 8px 0; }
 nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
 .tier-P nav { left: auto; right: 16px; transform: none; gap: 16px; }
+.tier-P nav a:not(:last-child) { display: none; }          /* one nav link on phones, not four */
+/* phones: the card, hint, logo and nav own the top of the screen, so the contacts become a slim
+   footer bar along the bottom edge, with the email wrapped onto its own centred line. */
+.tier-P .maker { top: auto; bottom: 0; left: 0; right: 0; transform: none; border-radius: 0; padding: 4px 6px;
+  padding-bottom: max(4px, env(safe-area-inset-bottom)); background: rgba(244, 248, 252, .82);
+  border: 0; border-top: 1px solid rgba(255, 255, 255, .9);
+  flex-wrap: wrap; justify-content: center; row-gap: 0; }
+.tier-P .maker a { font-size: max(10px, calc(10 * var(--u))); padding: 5px 8px; }
+.tier-P .maker .sep { display: none; }
+.tier-P .maker a:nth-of-type(2) { order: 3; flex: 1 0 100%; justify-content: center; }
+.tier-P .maker a[href*="maps"] { display: none; }           /* the location line already names Dar es Salaam */
 
 .card { position: absolute; right: max(16px, calc(40 * var(--u))); bottom: max(16px, calc(55 * var(--u)));   /* right edge = wordmark end; bottom = hint bottom */ width: min(calc(100vw - 32px), max(250px, calc(435 * var(--u)))); z-index: 4;
   padding: max(14px, calc(30 * var(--u))) max(14px, calc(26 * var(--u))) max(16px, calc(40 * var(--u))) max(16px, calc(34 * var(--u)));
@@ -138,7 +148,7 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
   border: 1px solid rgba(11, 26, 46, .16); background: rgba(255, 255, 255, .55); text-decoration: none; color: var(--mid);
   font: 600 max(9.5px, calc(9.5 * var(--u))) / 1.2 "Instrument", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .made i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); flex: none; }
-.made:hover, .made:focus-visible { color: #fff; background: var(--acc); border-color: var(--acc); outline: none; }
+.made:hover, .made:focus-visible { color: #fff; background: var(--ink); border-color: var(--ink); outline: none; }
 .made:hover i, .made:focus-visible i { background: #fff; }
 .hint { position: absolute; left: max(16px, calc(40 * var(--u))); bottom: max(16px, calc(55 * var(--u))); width: max-content; max-width: calc(100vw - 32px); z-index: 4;
   background: rgba(15, 32, 54, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--lt); border-radius: 99px; display: flex; align-items: center; gap: max(12px, calc(14 * var(--u)));
