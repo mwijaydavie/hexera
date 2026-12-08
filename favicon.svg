@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FIRN">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#0B1A2E"/>
-  <path d="M14 44 L28 20 L36 33 L41 26 L50 44 Z" fill="#EEF3F8"/>
-  <path d="M28 20 L33 29 L28 33 L24 29 Z" fill="#FF5A1F"/>
+  <path d="M18 13h7v38h-7zM39 13h7v38h-7zM25 28.5h14v7H25z" fill="#F6F4EC"/>
+  <circle cx="50" cy="12" r="6" fill="#FF5A1F"/>
 </svg>

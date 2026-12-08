@@ -1,17 +1,31 @@
-# hexera
+# HEXERA
 
-The FIRN ski-shell hero, built from the PrettySites kit and branded for **Altraware Technology**. The design, copy and motion are FIRN; the maker and the contact details are Altraware's real ones. Look 01 is a real photograph of the model (see `ASSETS-NOTES.md`); look 02 and the scenery are still stand-in artwork.
+A cloth shop in Dar es Salaam: **kitenge, kanga and hand-sewn pieces**. The site is one
+full-screen scene — the shop's wordmark, a model wearing the collection, the pieces she
+has on, and a hover/press trail that unmasks a second outfit. Kiswahili throughout.
 
 ```sh
 npm run assets   # verify/download the 12 managed files against assets.json
 npm run build    # build dist/, the whole site
 ```
 
+## The two looks
+
+| Look | Outfit | Piece tags |
+| --- | --- | --- |
+| 01 | kanga + kilemba (head wrap) | HEX 01 · Kilemba · HEX 02 · Kanga · HEX 03 · Boti |
+| 02 | kitenge shuka, sewn by hand | HEX 04 · Kilemba · HEX 05 · Shuka · HEX 06 · Boti |
+
+Look 01 is a real photograph, cut out on a transparent plate and composited for the
+layout (see `ASSETS-NOTES.md`). Look 02 and the scenery plates are still stand-ins, so the
+second outfit still shows the old vector model — that is the biggest open item in
+`ROADMAP.md`.
+
 ## Site furniture
 
 | File | What it is |
 | --- | --- |
-| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | the FIRN peak mark on navy |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | the HEXERA "H" mark on navy |
 | `og.jpg` | 1200×630 share card (WhatsApp, X, LinkedIn) |
 | `manifest.webmanifest` | installable, `lang: sw`, navy theme |
 | `robots.txt`, `sitemap.xml` | crawl rules for the single page |
@@ -23,15 +37,21 @@ Without JavaScript the hero is still fully visible: a `<noscript>` block removes
 reveal states, and a CSS animation drops the loader after six seconds even if `app.js`
 never runs.
 
-## Where Altraware appears
+## Content that is real, and content that is not
 
-| Slot | Content |
-| --- | --- |
-| Top-left logo pill | ALTRAWARE, links to https://altra.tanzaniareach.com/ |
-| Nav | Studio · Services · Work · Contact (the studio's real pages) |
-| Maker strip under the nav | +255 792 867 427 · altrawaretechnology@gmail.com · WhatsApp · Dar es Salaam |
-| Copy card | "Made by Altraware Technology" credit under the look title |
-| `<title>` / description / alt labels | name Altraware Technology as the maker |
+| Slot | Content | Status |
+| --- | --- | --- |
+| Logo pill | HEXERA | shop brand |
+| Nav | Kanga · Shuka · Agiza · Wasiliana | links to the two looks, WhatsApp, email |
+| Contacts strip | phone · email · WhatsApp · Kariakoo, Dar | **placeholder** — swap in the shop's own |
+| Peaks behind the model | Kariakoo (soko kuu) · Bahari (Indiani) | labels only |
+| Copy card | "Kanga halisi za Kariakoo" + WhatsApp order pill | shop copy |
 
-The FIRN collection, model looks, kit tags, specs, route and unmask interaction are unchanged. The nine
-photographic plates are stand-ins (see `ASSETS-NOTES.md`); the three fonts are the originals.
+The phone number, the email and the WhatsApp link are placeholders (`+255 700 000 000`,
+`habari@hexera.co.tz`) — they must be replaced with the shop's real details before the
+site is handed over. No prices, no stock counts and no delivery promises are made
+anywhere on the page.
+
+The stage geometry, the unmask trail, the kit tags, the spec cards, the look pager and
+the tier scaling are unchanged from the original build. The three fonts are the
+originals; the scenery plates are stand-ins (see `ASSETS-NOTES.md`).
