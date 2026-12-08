@@ -1,0 +1,17 @@
+{
+  "name": "FIRN — Mfumo wa theluji",
+  "short_name": "FIRN",
+  "description": "Mfumo wa theluji wa Kilimanjaro — koti, kofia na mkoba. Made by Altraware Technology, Dar es Salaam.",
+  "lang": "sw",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAFBFC",
+  "theme_color": "#0B1A2E",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

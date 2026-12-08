@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="en" class="js-anim">
+<html lang="sw" class="js-anim">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FIRN — Snow System 01 · Kilimanjaro · made by Altraware Technology</title>
 <meta name="description" content="FIRN ski shell system for Kilimanjaro and the peaks of Tanzania — made by Altraware Technology, Dar es Salaam. Hover to unmask.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1A2E">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIRN">
+<meta property="og:title" content="FIRN — Kilimanjaro snow system">
+<meta property="og:description" content="Mfumo wa theluji wa Kilimanjaro — koti, kofia na mkoba. Made by Altraware Technology, Dar es Salaam.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIRN — mwanamke aliyevaa koti la theluji mbele ya Kilimanjaro">
+<meta property="og:locale" content="sw_TZ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Bricolage"; src: url(assets/fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: block; }
@@ -199,12 +214,21 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
 #ld .w .gh { position: absolute; left: -.2em; top: -.12em; color: rgba(255, 90, 31, .35); }
 #ld .bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); }
 
+/* if app.js never runs (blocked, offline, an old browser) the hero must still be visible */
+@keyframes ld-failsafe { to { opacity: 0; visibility: hidden; } }
+#ld { animation: ld-failsafe 1ms linear 6s forwards; }
 @media (prefers-reduced-motion: reduce) {
-  #ld { display: none; }
+  #ld { animation: none; display: none; }
   html.js-anim .rv, html.js-anim #wm .band { opacity: 1; }
   #tip, #spec, #model canvas { transition: none; }
 }
 </style>
+<noscript><style>
+  /* no scripts: drop the loader and the reveal states, show the finished hero */
+  #ld { display: none !important; }
+  html.js-anim .rv, html.js-anim #wm .band { opacity: 1 !important; }
+  #hint, .maker { opacity: 1 !important; }
+</style></noscript>
 </head>
 <body>
 <main id="stage" aria-label="FIRN ski shell hero">

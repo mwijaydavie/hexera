@@ -7,6 +7,22 @@ npm run assets   # verify/download the 12 managed files against assets.json
 npm run build    # build dist/, the whole site
 ```
 
+## Site furniture
+
+| File | What it is |
+| --- | --- |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | the FIRN peak mark on navy |
+| `og.jpg` | 1200×630 share card (WhatsApp, X, LinkedIn) |
+| `manifest.webmanifest` | installable, `lang: sw`, navy theme |
+| `robots.txt`, `sitemap.xml` | crawl rules for the single page |
+
+Deep links: `?look=2` opens the second outfit, and the pager keeps the URL in step
+(`replaceState`, so it does not add back-button steps). `?reduced` and `?nogl` still work.
+
+Without JavaScript the hero is still fully visible: a `<noscript>` block removes the
+reveal states, and a CSS animation drops the loader after six seconds even if `app.js`
+never runs.
+
 ## Where Altraware appears
 
 | Slot | Content |
