@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FIRN — Snow System 01 · Kilimanjaro · made by Altraware Technology</title>
-<meta name="description" content="FIRN ski shell system for Kilimanjaro and the peaks of Tanzania — made by Altraware Technology, Dar es Salaam. Hover to unmask.">
+<title>HEXERA — Duka la nguo · Kitenge na kanga za Dar es Salaam</title>
+<meta name="description" content="HEXERA ni duka la nguo la Dar es Salaam: kitenge, kanga na nguo za kushonwa kwa mkono. Chagua nguo, ona maelezo, agiza kwa WhatsApp.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,13 +12,13 @@
 <meta name="theme-color" content="#0B1A2E">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="FIRN">
-<meta property="og:title" content="FIRN — Kilimanjaro snow system">
-<meta property="og:description" content="Mfumo wa theluji wa Kilimanjaro — koti, kofia na mkoba. Made by Altraware Technology, Dar es Salaam.">
+<meta property="og:site_name" content="HEXERA">
+<meta property="og:title" content="HEXERA — Kitenge na kanga za Dar es Salaam">
+<meta property="og:description" content="Duka la nguo la Dar es Salaam. Kitenge, kanga na nguo za kushonwa kwa mkono — chagua, gusa, agiza.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FIRN — mwanamke aliyevaa koti la theluji mbele ya Kilimanjaro">
+<meta property="og:image:alt" content="HEXERA — mwanamke aliyevaa kitenge cha indigo mbele ya Kilimanjaro">
 <meta property="og:locale" content="sw_TZ">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,7 +75,7 @@ html.done .rv { opacity: 1; }
   font-stretch: 150%; color: #0B0B0D; white-space: nowrap; }   /* black wordmark on the white sky (owner) */
 #wm .slice { position: absolute; left: 0; top: 0; }
 /* glass panels exactly as in the prompt (5.3), in em of the wordmark; their own layer sits in front of the mountains,
-   so the blur takes in both the letters and the peaks. Positions follow the FIRN glyphs (set in app.js). */
+   so the blur takes in both the letters and the peaks. Positions follow the HEXERA glyphs (set in app.js). */
 #wmGlass { position: absolute; left: calc(var(--wml) * 1px); top: calc(var(--wmt) * 1px); width: 0; height: 0; font-size: calc(var(--wmfs) * 1px); }
 /* Frosted garment label and season pass, aligned across the wordmark */
 .glass { position: absolute; top: var(--gt, .56em); height: .27em; border-radius: .038em; padding: .032em .042em; display: flex; flex-direction: column; justify-content: space-between;
@@ -114,7 +114,7 @@ html.done #wm .band { opacity: 1; }
   background: var(--panel); border-radius: 99px; display: flex; align-items: center; gap: 8px; z-index: 5; text-decoration: none;
   color: var(--lt); font: 800 max(14px, calc(16 * var(--u))) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: .04em; }
 .logo i { width: max(16px, calc(18 * var(--u))); height: max(16px, calc(18 * var(--u))); border-radius: 50%; background: var(--acc); box-shadow: inset 0 0 0 3px var(--panel), 0 0 0 1.5px var(--acc); }
-/* Altraware maker strip: real contacts only, sits under the nav pill */
+/* shop contacts strip, sits under the nav pill */
 .maker { position: absolute; left: 50%; top: calc(max(12px, calc(18 * var(--u))) + max(32px, calc(36 * var(--u))) + 8px); transform: translateX(-50%);
   display: flex; align-items: center; gap: 4px; z-index: 5; padding: 3px; border-radius: 99px;
   background: rgba(244, 248, 252, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .8); }
@@ -231,11 +231,11 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
 </style></noscript>
 </head>
 <body>
-<main id="stage" aria-label="FIRN ski shell hero">
+<main id="stage" aria-label="HEXERA — duka la kitenge na kanga, Dar es Salaam">
   <div class="sky rv" id="tex"></div>
   <div class="clouds rv" id="cloudsFar"></div>
   <div id="frame">
-    <div id="wm" aria-hidden="true"><span class="band">FIRN</span></div>
+    <div id="wm" aria-hidden="true"><span class="band">HEXERA</span></div>
     <div class="layer rv" id="back">
       <img src="assets/img/mountains.webp" alt="" aria-hidden="true">
       <svg id="route" aria-hidden="true"><defs><mask id="rtMask" maskUnits="userSpaceOnUse"><path id="rtDraw"/></mask></defs><path class="rt" id="rtPath" mask="url(#rtMask)"/><path class="trail" id="rtTrail"/></svg>
@@ -244,35 +244,35 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
     <div class="clouds rv" id="mist"></div>
     <div class="layer rv" id="front"><img src="assets/img/mtn-front.webp" alt="" aria-hidden="true"></div>
     <div id="wmGlass" aria-hidden="true">
-      <div class="glass rv" id="g1"><span class="row"><i>FRN-KL01</i><i>26/27</i></span><b>Mfumo wa theluji</b><i>Koti · Kofia · Mkoba</i></div>
-      <div class="glass rv" id="g2"><i>Pasi ya msimu</i><b>Kilimanjaro → Mawenzi</b><span class="row"><i>N° 0412</i><span class="bars"></span></span></div>
+      <div class="glass rv" id="g1"><span class="row"><i>HEX-DAR01</i><i>26</i></span><b>Mkusanyiko wa kitenge</b><i>Kanga · Kitenge · Shuka</i></div>
+      <div class="glass rv" id="g2"><i>Stakabadhi</i><b>Kanga ya indigo</b><span class="row"><i>N° 0412</i><span class="bars"></span></span></div>
     </div>
     <div id="peaks"></div>
-    <div id="board" class="rv"><img src="assets/img/board.webp" alt="Bodi ya theluji yenye picha ya jua la orange na mlima, imesimama nyuma ya mwanamke"></div>
-    <div id="model" class="rv"><img id="imgA" src="assets/img/a.webp" alt="Mwanamke aliyevaa koti la theluji lenye kofia, miwani ya kioo cha orange na baraklava ya knit, akiwa na mkoba mweusi wa kifuani" width="1536" height="1024"><canvas id="gl" aria-hidden="true"></canvas></div>
+    <div id="board" class="rv"><img src="assets/img/board.webp" alt="Boti ya kitambaa cha kitenge, imesimama juu ya sakafu kando ya mwanamke"></div>
+    <div id="model" class="rv"><img id="imgA" src="assets/img/a.webp" alt="Mwanamke wa Kitanzania aliyevaa kanga ya indigo na kilemba cha kitenge" width="1536" height="1024"><canvas id="gl" aria-hidden="true"></canvas></div>
     <div id="tags">
       <svg class="full rv" viewBox="0 0 1440 900" aria-hidden="true"><!-- leaders end on the hood fabric and on the shell's shoulder (measured on the model plate) -->
         <g id="leaders" stroke="var(--ink)" stroke-opacity=".75"></g></svg>
       <!-- leader lines are drawn from each pill's real edge to data-to (a point on the hood, the shell, the board) -->
-      <span class="tag lbl rv" style="left:262px;top:380px" data-to="760,182">FRN 01 · Kofia nene</span>
-      <span class="tag lbl rv" style="left:262px;top:430px" data-to="598,532">FRN 02 · Koti + mkoba</span>
-      <span class="tag lbl rv" style="left:1240px;top:600px" data-to="1178,560" data-side="left">FRN 03 · Bodi</span>
+      <span class="tag lbl rv" style="left:262px;top:380px" data-to="760,182">HEX 01 · Kilemba</span>
+      <span class="tag lbl rv" style="left:262px;top:430px" data-to="598,532">HEX 02 · Kanga</span>
+      <span class="tag lbl rv" style="left:1240px;top:600px" data-to="1178,560" data-side="left">HEX 03 · Boti</span>
     </div>
   </div>
 
-  <a class="logo rv" href="https://altra.tanzaniareach.com/" target="_blank" rel="noopener" aria-label="Altraware Technology — FIRN site, made by Altraware"><i></i>ALTRAWARE</a>
-  <nav class="lbl rv" aria-label="FIRN"><a href="#spec" data-look="0">Mlima</a><a href="#spec" data-look="1">Njia</a><a href="https://wa.me/255792867427?text=Habari%20Altraware%20%E2%80%94%20I%27d%20like%20a%20FIRN%20kit." target="_blank" rel="noopener">Agiza</a><a href="mailto:altrawaretechnology@gmail.com">Wasiliana</a></nav>
-  <div class="maker lbl rv" aria-label="Altraware contacts">
-    <a href="tel:+255792867427"><i></i><b>+255 792 867 427</b></a><span class="sep"></span>
-    <a href="mailto:altrawaretechnology@gmail.com"><i></i><b>altrawaretechnology@gmail.com</b></a><span class="sep"></span>
-    <a href="https://wa.me/255792867427?text=Habari%20Altraware%20%E2%80%94%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><i></i><b>WhatsApp</b></a>
-    <span class="sep"></span><a href="https://maps.google.com/maps?api=1&query=Altraware+Technology,+Dar+es+Salaam,+Tanzania" target="_blank" rel="noopener"><i></i><b>Dar es Salaam</b></a>
+  <a class="logo rv" href="/" aria-label="HEXERA — ukurasa wa mwanzo"><i></i>HEXERA</a>
+  <nav class="lbl rv" aria-label="HEXERA"><a href="#spec" data-look="0">Kanga</a><a href="#spec" data-look="1">Shuka</a><a href="https://wa.me/255700000000?text=Habari%20HEXERA%20%E2%80%94%20naomba%20kujua%20upatikanaji%20na%20bei." target="_blank" rel="noopener">Agiza</a><a href="mailto:habari@hexera.co.tz">Wasiliana</a></nav>
+  <div class="maker lbl rv" aria-label="Mawasiliano ya HEXERA">
+    <a href="tel:+255700000000"><i></i><b>+255 700 000 000</b></a><span class="sep"></span>
+    <a href="mailto:habari@hexera.co.tz"><i></i><b>habari@hexera.co.tz</b></a><span class="sep"></span>
+    <a href="https://wa.me/255700000000?text=Habari%20HEXERA%20%E2%80%94%20naomba%20kujua%20upatikanaji%20na%20bei." target="_blank" rel="noopener"><i></i><b>WhatsApp</b></a>
+    <span class="sep"></span><a href="https://maps.google.com/maps?api=1&q=Kariakoo+Market,+Dar+es+Salaam" target="_blank" rel="noopener"><i></i><b>Kariakoo, Dar</b></a>
   </div>
   <section class="card rv" aria-label="Mkusanyiko">
-    <span class="eb lbl"><span class="ebt">Msimu wa theluji</span>
+    <span class="eb lbl"><span class="ebt">Mkusanyiko wa kanga</span>
       <span class="pager"><button type="button" data-dir="-1" aria-label="Mwonekano uliopita">‹</button><b id="pagerN">01</b><span>/ 02</span><button type="button" data-dir="1" aria-label="Mwonekano unaofuata">›</button></span></span>
-    <h1>Imejengwa kwa theluji<br>Ya Kilimanjaro</h1>
-    <a class="made" href="https://altra.tanzaniareach.com/" target="_blank" rel="noopener"><i></i>Made by Altraware Technology</a>
+    <h1>Kanga halisi<br>Za Kariakoo</h1>
+    <a class="made" href="https://wa.me/255700000000?text=Habari%20HEXERA%20%E2%80%94%20naomba%20kujua%20upatikanaji%20na%20bei." target="_blank" rel="noopener"><i></i>Agiza kwa WhatsApp</a>
   </section>
   <div class="hint lbl rv"><span class="demo" aria-hidden="true"></span><div><b id="hintT">Pitisha kidole usoni kufichua</b><p>Gusa nguo kuona maelezo · buruta kwa simu</p></div></div>
 </main>

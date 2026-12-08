@@ -1,6 +1,5 @@
-# FIRN — made by Altraware Technology, Dar es Salaam
+# HEXERA — duka la kitenge na kanga, Dar es Salaam
 User-agent: *
 Allow: /
 
-# the site has one page; nothing here should be indexed as a separate document
 Sitemap: https://hexera.vercel.app/sitemap.xml

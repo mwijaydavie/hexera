@@ -42,4 +42,4 @@ absolutise('og:image', 'og.jpg');
 html = html.replace('</head>', `<link rel="canonical" href="${siteUrl}/">\n</head>`);
 await writeFile(indexPath, html);
 
-console.log('Built FIRN in dist (' + siteUrl + ')');
+console.log('Built HEXERA in dist (' + siteUrl + ')');

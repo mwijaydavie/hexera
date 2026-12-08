@@ -1,4 +1,4 @@
-// FIRN — unmask trail hero (rebuilt 1:1 from the MONS prompt in SOURCE-PROMPT.md, rebranded)
+// HEXERA — unmask-trail hero for a Dar es Salaam cloth shop (rebuilt from the MONS prompt, rebranded)
 (() => {
   const $ = s => document.querySelector(s), root = document.documentElement;
   const q = location.search;
@@ -17,8 +17,8 @@
   const LS = 1488 / 1536, LX = -24, LY = 200;
   const toLayer = ([x, y]) => [x * LS, y * LS];
   const imgToFrame = ([x, y]) => [x * LS + LX, y * LS + LY];
-  // fictional peaks for the fictional brand; summits measured on assets/src/mountains-key.png
-  const PEAKS = [{ at: [390, 320], name: "Kibo · Kilimanjaro", m: "5 895 m", side: "left" }, { at: [1420, 308], name: "Mawenzi", m: "5 149 m" }];
+  // two real landmarks behind the collection: the harbour side and the city side
+  const PEAKS = [{ at: [390, 320], name: "Kariakoo", m: "Soko kuu", side: "left" }, { at: [1420, 308], name: "Bahari", m: "Indiani" }];
   // climb from the valley up the left face to Kibo, along the ridge behind the model and the board, up to Mawenzi
   // (the climb stays left of the kit tags: x < 262 below y 400)
   const ROUTE = [[96, 470], [150, 438], [205, 405], [250, 372], [300, 345], [348, 330], [390, 322], [520, 330], [620, 390], [780, 418], [950, 430], [1120, 420], [1260, 380], [1350, 336], [1420, 308]];
@@ -56,25 +56,25 @@
     w.animate([{ offsetDistance: "0%", opacity: 1, ...go }, { offsetDistance: "100%", opacity: 1, offset: .78 }, { offsetDistance: "100%", opacity: 1, offset: .9 }, { offsetDistance: "100%", opacity: 0 }], loop);
   }
 
-  // ---- wordmark: tall condensed FIRN across the frame (ink x 95–1375, caps CAP tall from TOP), measured for the font ----
+  // ---- wordmark: tall HEXERA across the frame (ink x 40–1400, caps tall from TOP), measured for the font ----
   // ink spans x 40–1400: the same left edge as the logo and hint, the same right edge as the copy card
-  const TOP = 96, INKL = 40, INKW = 1360;
+  const TOP = 96, INKL = 40, INKW = 1360, WORD = "HEXERA";
   const F0 = { fs: 560, l: 70, t: 60 };
   let ink = { l: 0, w: INKW / 560, top: .1 };
   function measureInk() {
     const c = document.createElement("canvas").getContext("2d");
     c.font = '900 100px "Anybody"'; c.fontStretch = "extra-expanded";   // Anybody 150 % width, 900 (owner: wide and heavy)
-    let m = c.measureText("FIRN");
-    const ls = -.01, fs = INKW / ((m.actualBoundingBoxRight + m.actualBoundingBoxLeft) / 100 + 3 * ls);   // the face itself fills the width
+    let m = c.measureText(WORD);
+    const ls = -.01, fs = INKW / ((m.actualBoundingBoxRight + m.actualBoundingBoxLeft) / 100 + (WORD.length - 1) * ls);   // the face itself fills the width
     wm.style.letterSpacing = ls + "em"; c.letterSpacing = ls * 100 + "px";
-    m = c.measureText("FIRN");
+    m = c.measureText(WORD);
     const base = (100 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
     ink = { l: -m.actualBoundingBoxLeft / 100, w: INKW / fs, top: (base - m.actualBoundingBoxAscent) / 100 };
     F0.fs = fs; F0.l = INKL - ink.l * F0.fs; F0.t = TOP - ink.top * F0.fs;
     // glass tokens: one level (56 % down the caps), the label inset from F's left edge, the pass inset from N's right edge
     const capH = m.actualBoundingBoxAscent / 100, x = t => c.measureText(t).width / 100;
     const glyph = (pre, ch) => { const g = c.measureText(ch); return { l: x(pre) - g.actualBoundingBoxLeft / 100, w: (g.actualBoundingBoxRight + g.actualBoundingBoxLeft) / 100 }; };
-    const f = glyph("", "F"), n = glyph("FIR", "N"), st = $("#wmGlass").style;
+    const f = glyph("", WORD[0]), n = glyph(WORD.slice(0, -1), WORD.slice(-1)), st = $("#wmGlass").style;
     st.setProperty("--gt", ink.top + capH * .56 + "em");
     st.setProperty("--g1l", f.l + .05 + "em"); st.setProperty("--g2l", n.l + n.w - .05 - .55 + "em");
   }
@@ -230,15 +230,15 @@ void main(){
     praf = Math.abs(tx - cx) + Math.abs(ty - cy) > .0005 ? requestAnimationFrame(ptick) : 0;
   }
 
-  // ---- kit pieces (frame px, first match wins), measured on the FIRN plates ----
+  // ---- kit pieces (frame px, first match wins), measured on the shop plates ----
   const inEl = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
   const inR = (x, y, x0, x1, y0, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
   // ---- looks: swipe / drag / arrow keys / the pager switch the whole outfit, its board, copy, tags and specs ----
   const BOARD_HIT = (x, y) => inR(x, y, 958, 1220, 332, 450) || inR(x, y, 1110, 1220, 450, 900);   // board above the shoulder and beside the arm
   const LOOKS = [
     // part boxes measured on the cut-out plates (image px × 0.9375, y + 32)
-    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 24%", eb: "Msimu wa theluji", h1: "Imejengwa kwa theluji<br>Ya Kilimanjaro",
-      tags: ["FRN 01 · Kofia nene", "FRN 02 · Koti + mkoba", "FRN 03 · Bodi"], to: ["760,182", "598,532", "1178,560"],
+    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 24%", eb: "Mkusanyiko wa kanga", h1: "Kanga halisi<br>Za Kariakoo",
+      tags: ["HEX 01 · Kilemba", "HEX 02 · Kanga", "HEX 03 · Boti"], to: ["760,182", "598,532", "1178,560"],
       pieces: [
         // boxes measured on the real 1440x960 plate: goggles 618-832 x 148-218, knit 625-805 x 212-280,
     // hood 560-890 x 40-300, sling 548-668 x 415-605 (strap up to the shoulder)
@@ -249,8 +249,8 @@ void main(){
         { name: "BODI YA MLIMA", hit: BOARD_HIT, specs: ["Umbo la theluji iliyolala", "Msingi wa sintered", "Vifungo vya haraka"] },
         { name: "KOTI LA GLOSS", hit: (x, y) => y > 430 && x > 300 && x < 700 && !inR(x, y, 548, 668, 415, 605), specs: ["Uso wa ripstop unaong'aa", "Mishono mipana ya joto", "Zip ya mbele pande mbili"] },
       ] },
-    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 21%", eb: "Njia ya vumbi la theluji", h1: "Kwa siku za theluji nene<br>Kwa kila mteremko",
-      tags: ["FRN 04 · Kofia nene", "FRN 05 · Koti + mkoba", "FRN 06 · Bodi"], to: ["770,207", "700,602", "1178,560"],
+    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 21%", eb: "Mkusanyiko wa kitenge", h1: "Kitenge cha kushonwa<br>Kwa mkono",
+      tags: ["HEX 04 · Kilemba", "HEX 05 · Shuka", "HEX 06 · Boti"], to: ["770,207", "700,602", "1178,560"],
       pieces: [
     // measured on the puffer plate: goggles 628-832 x 138-232, knit 648-800 x 228-302,
     // hood 600-900 x 40-330, bag 560-880 x 400-735 (strap reaches the shoulder)
@@ -381,7 +381,7 @@ void main(){
   let strips = [];
   if (!reduced) {
     for (let i = 0; i < 10; i++) { const d = document.createElement("div"); d.className = "st"; d.style.top = i * 10 + "%"; ld.prepend(d); strips.push(d); }
-    word.innerHTML = [..."FIRN"].map((c, i) => `<span>${i ? "" : `<span class="gh">${c}</span>`}${c}</span>`).join("");
+    word.innerHTML = [...WORD].map((c, i) => `<span>${i ? "" : `<span class="gh">${c}</span>`}${c}</span>`).join("");
     [...word.children].forEach((sp, i) => anim(sp, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: .2, offset: .5 }, { opacity: 1 }], { duration: 200, delay: 40 + i * 70, easing: "steps(4)" }));
     word.firstElementChild.animate([{ transform: "translate(-6px,-4px)" }, { transform: "translate(-6px,-4px)" }], { duration: 120, delay: 300 });
     anim(bar, [{ transform: "scaleX(0)" }, { transform: "scaleX(.8)" }], { duration: 420, easing: "cubic-bezier(.3,.6,.3,1)" });
