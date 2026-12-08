@@ -124,8 +124,8 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
   padding: max(7px, calc(8 * var(--u))) max(20px, calc(26 * var(--u))) max(7px, calc(8 * var(--u))) max(7px, calc(8 * var(--u))); box-shadow: 0 14px 40px -18px rgba(11, 26, 46, .6); }
 /* a live preview of the trick: her face swaps masked ↔ unmasked inside a ring that sweeps in the accent colour */
 .hint .demo { position: relative; flex: none; width: max(44px, calc(56 * var(--u))); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-  background: var(--ta, url(assets/img/a.webp)) var(--tp, 50% 11%) / 640% auto no-repeat; }
-.hint .demo::before { content: ""; position: absolute; inset: 0; background: var(--tb, url(assets/img/b.webp)) var(--tp, 50% 11%) / 640% auto no-repeat; animation: swap 4s ease-in-out infinite; }
+  background: var(--ta, url(assets/img/a.webp)) var(--tp, 50% 24%) / 640% auto no-repeat; }
+.hint .demo::before { content: ""; position: absolute; inset: 0; background: var(--tb, url(assets/img/b.webp)) var(--tp, 50% 24%) / 640% auto no-repeat; animation: swap 4s ease-in-out infinite; }
 .hint .demo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 2.5px; background: conic-gradient(var(--acc) 0 30%, rgba(255, 90, 31, .15) 30%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spin 2s linear infinite; }
 @keyframes swap { 0%, 35% { clip-path: circle(0 at 50% 50%); } 55%, 85% { clip-path: circle(75% at 50% 50%); } 100% { clip-path: circle(0 at 50% 50%); } }

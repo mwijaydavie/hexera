@@ -27,17 +27,21 @@ function vnoise(x, y) {
   return lerp(lerp(hash2(xi, yi), hash2(xi + 1, yi), u), lerp(hash2(xi, yi + 1), hash2(xi + 1, yi + 1), u), v);
 }
 function fbm(x, y, oct = 5) { let a = 0.5, f = 1, s = 0; for (let i = 0; i < oct; i++) { s += a * vnoise(x * f, y * f); f *= 2; a *= 0.5; } return s; }
-// noise that tiles horizontally with period px
-function tileNoise(x, y, px, oct = 5) {
-  let a = 0.5, f = 1, s = 0;
+// 2-D value noise that wraps horizontally with period px (period in noise units)
+function tileNoise(x, y, period, oct = 5) {
+  let amp = 0.5, f = 1, sum = 0, norm = 0;
   for (let i = 0; i < oct; i++) {
-    const p = px * f;
-    const x0 = Math.floor(x * f / p) * p, t = (x * f - x0) / p;
-    const xi = x0 / p;
-    const top = lerp(vnoise(xi, y * f), vnoise(xi + 1, y * f), smooth(0, 1, t));
-    s += a * top; f *= 2; a *= 0.5;
+    const p = period * f;
+    const fx = x * f / p, fy = y * f;
+    const ix = Math.floor(fx), iy = Math.floor(fy);
+    const u = fx - ix, v = fy - iy;
+    const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+    const h0 = hash2(((ix % p) + p) % p, iy), h1 = hash2((((ix + 1) % p) + p) % p, iy);
+    const h2 = hash2(((ix % p) + p) % p, iy + 1), h3 = hash2((((ix + 1) % p) + p) % p, iy + 1);
+    sum += amp * lerp(lerp(h0, h1, su), lerp(h2, h3, su), sv);
+    norm += amp; f *= 2; amp *= 0.5;
   }
-  return s;
+  return sum / norm;
 }
 
 class Plate {
@@ -127,203 +131,184 @@ function shellShade(x, y, base, hi, lo, opts = {}) {
 }
 
 // ---------- look plates ----------
-// plate space is 1440×960: the reference hit boxes are drawn against it (x = image×0.9375, y = image×0.9375+32)
+// Plate space is 1440×960 and is aligned with the hit boxes app.js measures on the reference
+// cut-outs (image px × 0.9375, y + 32): goggles 600–840 × 165–280, balaclava 635–805 × 280–372,
+// hood ellipse (718,232) r(215,205), shell from y 372 to 900 inside r(500,640) around (694,960).
+// The figure is drawn as a narrow human silhouette so the wordmark, peaks and pines stay visible.
 function drawLook({ male = false, kind = 'a' } = {}) {
   const P = new Plate(1440, 960);
-  const R = rng(male ? 77 : 21);
   const S = male
-    ? { shell: [0.33, 0.55, 0.32], hi: [0.74, 0.90, 0.62], lo: [0.10, 0.22, 0.12], knit: [0.27, 0.30, 0.34], knitHi: [0.42, 0.46, 0.51],
-        goggle: [0.80, 0.88, 0.95], goggleHi: [0.99, 1.0, 1.0], frame: [0.06, 0.08, 0.11], skin: [0.79, 0.58, 0.45], skinLo: [0.62, 0.42, 0.31],
-        hair: [0.10, 0.08, 0.07], bag: [0.20, 0.24, 0.22], strap: [0.16, 0.20, 0.19], mitt: [0.12, 0.16, 0.20],
-        headC: [716, 240], headR: [112, 124], hoodC: [714, 236], hoodR: [250, 206],
-        gog: { cx: 722, cy: 196, hx: 106, hy: 51 }, bal: { cx: 723, cy: 300, hx: 86, hy: 52 },
-        shoulder: 452, hem: 900, wTop: 306, wHem: 404 }
-    : { shell: [0.17, 0.20, 0.26], hi: [0.56, 0.62, 0.72], lo: [0.04, 0.05, 0.08], knit: [0.80, 0.80, 0.79], knitHi: [0.95, 0.95, 0.93],
-        goggle: [1.0, 0.40, 0.12], goggleHi: [1.0, 0.88, 0.70], frame: [0.05, 0.06, 0.08], skin: [0.90, 0.72, 0.60], skinLo: [0.74, 0.55, 0.45],
-        hair: [0.16, 0.11, 0.09], bag: [0.09, 0.11, 0.15], strap: [0.07, 0.09, 0.13], mitt: [0.08, 0.10, 0.14],
-        headC: [718, 262], headR: [108, 128], hoodC: [718, 246], hoodR: [218, 202],
-        gog: { cx: 718, cy: 222, hx: 118, hy: 54 }, bal: { cx: 720, cy: 330, hx: 92, hy: 50 },
-        shoulder: 470, hem: 896, wTop: 268, wHem: 372 };
+    ? { shell: [0.27, 0.46, 0.31], hi: [0.70, 0.86, 0.62], lo: [0.05, 0.12, 0.08],
+        knit: [0.24, 0.27, 0.31], knitHi: [0.40, 0.44, 0.49],
+        goggle: [0.72, 0.84, 0.93], goggleHi: [0.97, 1.0, 1.0], frame: [0.05, 0.06, 0.08],
+        skin: [0.80, 0.58, 0.44], skinLo: [0.60, 0.40, 0.29], hair: [0.09, 0.07, 0.06],
+        bag: [0.16, 0.20, 0.18], strap: [0.12, 0.15, 0.14], mitt: [0.09, 0.12, 0.16],
+        headC: [716, 232], headR: [96, 112], hoodC: [716, 224], hoodR: [172, 176],
+        gog: { cx: 722, cy: 200, hx: 100, hy: 46 }, neck: 352,
+        shoulderY: 486, hem: 912, wTop: 206, wHem: 286, armX: 330, armY: 838 }
+    : { shell: [0.15, 0.18, 0.24], hi: [0.62, 0.68, 0.77], lo: [0.03, 0.04, 0.06],
+        knit: [0.78, 0.78, 0.77], knitHi: [0.95, 0.95, 0.93],
+        goggle: [1.0, 0.40, 0.12], goggleHi: [1.0, 0.90, 0.72], frame: [0.04, 0.05, 0.07],
+        skin: [0.91, 0.73, 0.61], skinLo: [0.72, 0.53, 0.42], hair: [0.15, 0.10, 0.08],
+        bag: [0.06, 0.08, 0.11], strap: [0.05, 0.06, 0.09], mitt: [0.06, 0.08, 0.11],
+        headC: [718, 252], headR: [94, 116], hoodC: [718, 244], hoodR: [166, 170],
+        gog: { cx: 718, cy: 222, hx: 104, hy: 48 }, neck: 372,
+        shoulderY: 500, hem: 912, wTop: 196, wHem: 268, armX: 322, armY: 830 }
 
   const [hx, hy] = S.headC, [hrx, hry] = S.headR;
   const masked = kind === 'a';
-  const orm = male ? 1.04 : 1;
-  const shoulder = (y) => { // half width of the shell silhouette at a given height
-    const t = clamp(0, (y - S.shoulder) / (S.hem - S.shoulder), 1);
-    return (S.wTop + (S.wHem - S.wTop) * Math.pow(t, 0.8)) * orm;
+  const halfW = y => {   // shell half width, widening toward the hem
+    const t = clamp(0, (y - S.shoulderY) / (S.hem - S.shoulderY), 1);
+    return S.wTop + (S.wHem - S.wTop) * Math.pow(t, 0.85);
+  };
+  // soft glossy shading for the shell: top light, deep sides, accent rim on the right edge
+  const shellShade = (x, y, edgeT) => {
+    const t = clamp(0, (y - S.shoulderY) / (S.hem - S.shoulderY), 1);
+    let c = mix(S.shell, S.lo, Math.pow(t, 1.5) * 0.55);
+    c = mix(c, S.hi, Math.exp(-(((x - hx) / 210) ** 2 + ((y - S.shoulderY - 40) / 260) ** 2)) * 0.55);
+    c = mix(c, S.lo, Math.pow(1 - Math.abs(edgeT), 2) * 0.35);      // round the form at the edge
+    c = mix(c, [1, 0.42, 0.14], Math.pow(clamp(0, edgeT, 1), 3) * 0.35);   // accent rim, right side
+    return c;
   };
 
-  // ---- puffy hood behind the head
-  P.over(ellipse(S.hoodC[0], S.hoodC[1], S.hoodR[0], S.hoodR[1]),
+  // ---- hood: one filled puffy shape behind the head, with a padded rim in front ----
+  P.over(ellipse(S.hoodC[0], S.hoodC[1] - 10, S.hoodR[0], S.hoodR[1]),
     (x, y) => {
-      const c = shellShade(x, y, S.shell, S.hi, S.lo, { cx: S.hoodC[0], cy: S.hoodC[1], rimAmt: 0.08, bands: 0.06 });
-      const q = Math.sin((y - S.hoodC[1]) * 0.055) * 0.5 + 0.5;
-      return [...mix(c, S.lo, q * 0.10), 1];
+      const ex = clamp(-1, (x - S.hoodC[0]) / S.hoodR[0], 1);
+      const ey = clamp(-1, (y - (S.hoodC[1] - 10)) / S.hoodR[1], 1);
+      let c = mix(S.shell, S.hi, 0.5 - 0.35 * Math.abs(ex) - 0.15 * ey);
+      c = mix(c, S.lo, Math.pow(Math.abs(ex), 2.2) * 0.7);
+      c = mix(c, [1, 0.42, 0.14], smooth(0.6, 1, ex) * 0.30);
+      // quilt seams across the crown
+      const seam = Math.sin(ey * 5.2 + 0.4);
+      c = mix(c, S.lo, Math.pow(smooth(0.6, 1, Math.abs(seam)), 2) * 0.16);
+      return [...c, 1];
     });
 
-  // ---- torso / shell
+  // ---- head ----
+  if (masked) {
+    P.over(unionS(ellipse(hx, hy, hrx, hry), rbox(hx, hy + hry + 34, 66, 62, 34), 22), (x, y) => {
+      const ribs = 0.5 + 0.5 * Math.sin(x * 0.42 + Math.sin(y * 0.02) * 1.1);
+      let c = mix(S.knit, S.knitHi, ribs * 0.5);
+      const sh = 1 - Math.pow(Math.abs(x - hx) / (hrx + 22), 2) * 0.5;
+      c = c.map(v => v * (0.74 + 0.26 * sh));
+      // orange knit band under the goggles
+      const band = smooth(0.55, 0.25, Math.abs(y - (hy + 44)) / 12);
+      c = mix(c, [1, 0.36, 0.12], band * 0.6);
+      return [...c, 1];
+    });
+    const { cx, cy, hx: gx, hy: gy } = S.gog;
+    P.over(rbox(cx, cy, gx + 11, gy + 9, 26), (x, y) => {
+      const t = clamp(0, (y - (cy - gy)) / (gy * 2), 1);
+      return [...mix([0.12, 0.14, 0.18], [0.30, 0.35, 0.42], t * 0.8), 1];
+    });
+    P.over(rbox(cx, cy, gx, gy, 30), (x, y) => {
+      const t = clamp(0, (y - (cy - gy)) / (gy * 2), 1), u = clamp(0, (x - (cx - gx)) / (gx * 2), 1);
+      let c = mix(S.goggle, S.goggleHi, smooth(0.02, 0.7, 1 - t));
+      c = mix(c, S.frame, smooth(0.6, 1, t) * 0.45);
+      c = mix(c, [1, 1, 1], Math.exp(-(((u - 0.3) * 2.4) ** 2 + ((t - 0.32) * 2.2) ** 2) * 3.4) * 0.6);
+      c = mix(c, [1, 0.97, 0.92], Math.exp(-(((u - 0.74) * 4.6) ** 2 + ((t - 0.74) * 5.2) ** 2) * 4.4) * 0.55);
+      c = mix(c, S.frame, smooth(5, 2, Math.abs(x - cx)) * 0.8);
+      return [...c, 1];
+    });
+    // strap ends hugging the hood
+    P.over(capsule(cx - gx - 12, cy + 4, cx - gx - 46, cy + 30, 9), () => [0.12, 0.14, 0.18, 1]);
+    P.over(capsule(cx + gx + 12, cy + 4, cx + gx + 46, cy + 30, 9), () => [0.12, 0.14, 0.18, 1]);
+  } else {
+    P.over(ellipse(hx, hy - 4, hrx + 6, hry + 4), (x, y) => {      // hair
+      const t = clamp(0, (y - (hy - hry)) / (hry * 2), 1);
+      const u = clamp(0, (x - (hx - hrx)) / (hrx * 2), 1);
+      let c = mix(S.hair, [0.03, 0.02, 0.02], smooth(0.4, 1, 1 - t) * 0.6);
+      c = mix(c, [0.36, 0.30, 0.26], Math.exp(-(((u - 0.32) * 2.4) ** 2 + ((t - 0.22) * 2.8) ** 2) * 3.2) * 0.45);
+      return [...c, 1];
+    });
+    P.over(ellipse(hx, hy + 10, hrx - 6, hry - 8), (x, y) => {      // face
+      const t = clamp(0, (y - (hy + 2)) / ((hry - 8) * 2), 1);
+      const u = clamp(0, (x - (hx - hrx + 6)) / ((hrx - 6) * 2), 1);
+      let c = mix(S.skin, S.skinLo, smooth(0.4, 1, t) * 0.65);
+      c = mix(c, [0.96, 0.64, 0.56], Math.exp(-(((u - 0.26) * 3.6) ** 2 + ((t - 0.6) * 4.4) ** 2) * 2.6) * 0.2);
+      return [...c, 1];
+    });
+    for (const side of [-1, 1]) {                                   // brows + eyes
+      P.over(capsule(hx + side * 34, hy + 4, hx + side * 62, hy - 2, 6), () => [...mix(S.hair, S.skinLo, 0.3), 1]);
+      P.over(ellipse(hx + side * 44, hy + 24, 19, 10), () => [0.97, 0.96, 0.94, 1]);
+      P.over(ellipse(hx + side * 44, hy + 24, 8, 8), () => [...mix([0.15, 0.18, 0.22], S.hair, 0.35), 1]);
+      P.over(ellipse(hx + side * 44 + 3, hy + 21, 3, 3), () => [1, 1, 1, 1]);
+    }
+    P.over(ellipse(hx, hy + 56, 10, 15), () => [...mix(S.skinLo, S.skin, 0.4), 1]);
+    P.over(capsule(hx - 22, hy + 84, hx + 22, hy + 84, 7), (x, y) => [...mix([0.60, 0.34, 0.32], S.skinLo, smooth(0.35, 0.95, (y - hy - 76) / 16) * 0.5), 1]);
+    P.over(rbox(hx, hy + hry + 26, 62, 52, 34), (x, y) => {          // knit gaiter
+      const ribs = 0.5 + 0.5 * Math.sin(x * 0.4);
+      return [...mix([0.20, 0.23, 0.27], [0.42, 0.45, 0.49], ribs * 0.55), 1];
+    });
+  }
+
+  // ---- neck + collar ----
+  P.over(rbox(hx, S.neck + 34, 44, 34, 20), () => [...mix(S.knit, S.lo, 0.35), 1]);
+  P.over(ellipse(hx, S.shoulderY + 6, halfW(S.shoulderY + 40) * 0.94, 62), (x, y) => {
+    let c = mix(S.shell, S.hi, 0.2 + 0.2 * smooth(S.shoulderY + 40, S.shoulderY - 20, y));
+    c = mix(c, S.lo, smooth(S.shoulderY + 20, S.shoulderY + 70, y) * 0.45);
+    return [...c, 1];
+  });
+
+  // ---- hood rim, in front of the head, rounding the face opening ----
+  P.over(sub(sub(ellipse(S.hoodC[0], S.hoodC[1] - 10, S.hoodR[0] - 4, S.hoodR[1] - 4), ellipse(hx, hy - 2, hrx + 18, hry + 16)),
+          rbox(hx, hy + hry + 92, 150, 70, 40)),
+    (x, y) => {
+      const ex = clamp(-1, (x - S.hoodC[0]) / S.hoodR[0], 1);
+      const ey = clamp(-1, (y - (S.hoodC[1] - 10)) / S.hoodR[1], 1);
+      let c = mix(S.shell, S.hi, 0.55 - 0.3 * Math.abs(ex) - 0.2 * ey);
+      c = mix(c, S.lo, smooth(0.4, 1.05, Math.abs(ex)) * 0.65);
+      c = mix(c, [1, 0.42, 0.14], smooth(0.62, 1.02, ex) * 0.4);
+      return [...c, 1];
+    });
+
+  // ---- torso ----
   const body = (x, y) => {
-    const y0 = S.shoulder - 30, y1 = S.hem + 40;
-    const sh = unionS(ellipse(720 - S.wTop * 0.66, S.shoulder + 34, S.wTop * 0.5, 112), ellipse(720 + S.wTop * 0.66, S.shoulder + 34, S.wTop * 0.5, 112), 60)(x, y);
-    const chest = rbox(720, S.shoulder + (S.hem - S.shoulder) * 0.66, shoulder(S.hem) * 0.78, (S.hem - S.shoulder) * 0.5, 120)(x, y);
-    const d = smin(sh, chest, 90);
-    return Math.max(d, y - y1);
+    const y0 = S.shoulderY - 24, y1 = S.hem + 60;
+    const shoulders = unionS(ellipse(hx - halfW(y0 + 40) * 0.62, y0 + 34, halfW(y0 + 60) * 0.52, 96),
+                             ellipse(hx + halfW(y0 + 40) * 0.62, y0 + 34, halfW(y0 + 60) * 0.52, 96), 54)(x, y);
+    const chest = rbox(hx, S.shoulderY + (S.hem - S.shoulderY) * 0.62, halfW(S.hem) * 0.9, (S.hem - S.shoulderY) * 0.55, 90)(x, y);
+    return Math.max(smin(shoulders, chest, 76), y - y1);
   };
   P.over(body, (x, y) => {
-    let c = shellShade(x, y, S.shell, S.hi, S.lo, { cx: 720, cy: S.shoulder + 200, rimAmt: 0.06 });
-    // quilt channels: soft horizontal seams that follow the silhouette
-    const band = (y - S.shoulder) / 66 + Math.abs(x - 720) / 1600;
-    const f = band - Math.floor(band);
-    const near = Math.abs(f - 0.5) * 2;
-    c = mix(c, S.lo, 0.20 * smooth(0.78, 1, near));
-    c = mix(c, S.hi, 0.09 * Math.pow(1 - near, 5));
-    c = mix(c, S.hi, 0.04 * Math.sin(f * Math.PI));
+    const hw = halfW(y);
+    const edgeT = (x - hx) / Math.max(1, hw);
+    let c = shellShade(x, y, edgeT);
+    // vertical quilt channels, following the body
+    const ch = Math.sin((x - hx) / hw * 3.4 + Math.sin(y * 0.006) * 0.25);
+    c = mix(c, S.lo, Math.pow(smooth(0.55, 1, Math.abs(ch)), 2) * 0.18);
+    c = mix(c, S.hi, Math.pow(smooth(0.75, 0.1, Math.abs(ch)), 2) * 0.10);
     // centre zip
-    const zx = Math.abs(x - 720 - Math.sin(y * 0.006) * 4);
-    c = mix(c, S.frame, smooth(2.6, 1.2, zx) * 0.75);
-    // side shading
-    const edge = Math.abs(x - 720) / Math.max(1, shoulder(y));
-    c = mix(c, S.lo, Math.pow(smooth(0.55, 1, edge), 2) * 0.5);
+    c = mix(c, S.frame, smooth(2.2, 0.9, Math.abs(x - hx - 2)) * 0.8);
     return [...c, 1];
   });
 
-  // ---- sleeves
-  const sleeves = male
-    ? [[[486, 566], [378, 838], 86], [[954, 558], [1062, 830], 86]]
-    : [[[492, 572], [372, 836], 78], [[948, 564], [1068, 828], 78]];
-  for (const [[x1, y1], [x2, y2], r] of sleeves) {
-    P.over(unionS(capsule(x1, y1, x2, y2, r), ellipse((x1 + 720) / 2 - Math.sign(720 - x1) * 60, S.shoulder + 26, 96, 84), 46), (x, y) => {
-      let c = shellShade(x, y, S.shell, S.hi, S.lo, { cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, rimAmt: 0.05 });
-      const band = (y - y1) / 46;
-      const f = band - Math.floor(band);
-      c = mix(c, S.lo, 0.4 * smooth(0.7, 1, Math.abs(f - 0.5) * 2));
-      c = mix(c, S.hi, 0.16 * Math.pow(1 - Math.abs(f - 0.5) * 2, 5));
+  // ---- arms, hanging at the sides ----
+  for (const side of [-1, 1]) {
+    const ax = hx + side * S.armX, ay = S.armY;
+    P.over(capsule(hx + side * (halfW(S.shoulderY + 50) - 30), S.shoulderY + 44, ax, ay, 58), (x, y) => {
+      const edgeT = (x - hx) / (S.armX + 60);
+      let c = shellShade(x, y, edgeT);
+      const ch = Math.sin((y - S.shoulderY) * 0.045);
+      c = mix(c, S.lo, Math.pow(smooth(0.5, 1, Math.abs(ch)), 2) * 0.12);
+      return [...c, 1];
+    });
+    // mitten
+    P.over(rbox(ax + side * 4, ay + 52, 40, 44, 22), (x, y) => {
+      let c = mix(S.mitt, [0.30, 0.36, 0.44], Math.exp(-(((x - ax) / 44) ** 2 + ((y - ay - 34) / 44) ** 2)) * 0.45);
+      c = mix(c, [1, 0.42, 0.14], smooth(0.4, 1, (x - hx) / (S.armX + 60)) * 0.3);
       return [...c, 1];
     });
   }
 
-  // ---- mittens
-  for (const [, [x2, y2]] of sleeves) {
-    P.over(rbox(x2 + Math.sign(x2 - 720) * 8, y2 + 40, 46, 44, 24), (x, y) => {
-      const c = mix(S.mitt, [0.34, 0.40, 0.48], Math.exp(-(((x - x2) / 46) ** 2 + ((y - y2 - 30) / 46) ** 2)) * 0.5);
-      return [...c, 1];
-    });
-  }
-
-  // ---- neck / collar
-  P.over(rbox(720, S.shoulder - 12, 96, 54, 34), (x, y) => {
-    const c = mix(S.shell, S.lo, 0.45);
-    return [...c, 1];
-  });
-
-  if (masked) {
-    // ---- knit balaclava over the whole head
-    P.over(unionS(ellipse(hx, hy, hrx + 12, hry + 8), rbox(720, hy + hry + 50, 92, 74, 40), 20), (x, y) => {
-      const ribs = 0.5 + 0.5 * Math.sin(x * 0.28 + Math.sin(y * 0.02) * 1.2);
-      let c = mix(S.knit, S.knitHi, ribs * 0.55);
-      const shade = 1 - Math.pow(Math.abs(x - hx) / (hrx + 30), 2) * 0.55;
-      c = c.map(v => v * (0.72 + 0.28 * shade));
-      // orange accent knit line
-      const acc = smooth(0.55, 0.4, Math.abs((y - hy - 6) / 26) - 0.2);
-      c = mix(c, [1, 0.35, 0.12], clamp(0, acc * 0.55, 1));
-      return [...c, 1];
-    });
-    // goggles
-    const { cx, cy, hx: gx, hy: gy } = S.gog;
-    P.over(rbox(cx, cy, gx + 9, gy + 8, 32), (x, y) => {
-      const t = clamp(0, (y - (cy - gy)) / (gy * 2), 1);
-      return [...mix([0.14, 0.17, 0.22], [0.34, 0.39, 0.46], t * 0.7), 1];
-    }); // frame
-    const lens = rbox(cx, cy, gx, gy, 34);
-    P.over(lens, (x, y) => {
-      const t = clamp(0, (y - (cy - gy)) / (gy * 2), 1), u = clamp(0, (x - (cx - gx)) / (gx * 2), 1);
-      let c = mix(S.goggle, S.goggleHi, smooth(0.05, 0.75, 1 - t));
-      c = mix(c, S.frame, smooth(0.55, 1, t) * 0.5);
-      // mirror sheen + reflection flash
-      const sheen = Math.exp(-(((u - 0.34) * 2.6) ** 2 + ((t - 0.36) * 2.4) ** 2) * 3.2);
-      c = mix(c, [1, 1, 1], sheen * (male ? 0.5 : 0.62));
-      const flash = Math.exp(-(((u - 0.72) * 4.4) ** 2 + ((t - 0.72) * 5.6) ** 2) * 4.0);
-      c = mix(c, [1, 0.96, 0.9], flash * 0.55);
-      // centre bridge
-      c = mix(c, S.frame, smooth(7, 3, Math.abs(x - cx)) * 0.85);
-      return [...c, 1];
-    });
-    // goggle strap hugging the hood rim
-    P.over(capsule(cx - gx - 14, cy + 2, cx - gx - 54, cy + 34, 10), () => [0.14, 0.17, 0.22, 1]);
-    P.over(capsule(cx + gx + 14, cy + 2, cx + gx + 54, cy + 34, 10), () => [0.14, 0.17, 0.22, 1]);
-  } else {
-    // ---- bare head: hair, face, brows, eyes, nose, mouth
-    P.over(ellipse(hx, hy - 6, hrx + 10, hry + 6),
-      (x, y) => {
-        const t = clamp(0, (y - (hy - hry)) / (hry * 2), 1);
-        const u = clamp(0, (x - (hx - hrx)) / (hrx * 2), 1);
-        let c = mix(S.hair, [0.05, 0.04, 0.03], smooth(0.3, 1, 1 - t) * 0.7);
-        const sheen = Math.exp(-(((u - 0.3) * 2.2) ** 2 + ((t - 0.2) * 2.6) ** 2) * 3.0);
-        c = mix(c, [0.42, 0.36, 0.32], sheen * 0.5);
-        return [...c, 1];
-      });
-    P.over(ellipse(hx, hy + 12, hrx - 4, hry - 6), (x, y) => {
-      const t = clamp(0, (y - (hy + 12 - hry + 6)) / ((hry - 6) * 2), 1);
-      const u = clamp(0, (x - (hx - hrx + 4)) / ((hrx - 4) * 2), 1);
-      let c = mix(S.skin, S.skinLo, smooth(0.35, 1, t) * 0.7);
-      const cheek = Math.exp(-(((u - 0.28) * 3.4) ** 2 + ((t - 0.55) * 4.2) ** 2) * 2.4);
-      c = mix(c, [0.95, 0.62, 0.55], cheek * 0.24);
-      // brow ridge shadow
-      c = mix(c, S.skinLo, smooth(0.55, 0.3, Math.abs(t - 0.36) * 6) * 0.22);
-      return [...c, 1];
-    });
-    // brows + eyes
-    for (const side of [-1, 1]) {
-      P.over(capsule(hx + side * 40, hy - 6, hx + side * 74, hy - 12, 7), () => [...mix(S.hair, S.skinLo, 0.25), 1]);
-      P.over(ellipse(hx + side * 52, hy + 14, 22, 11), () => [0.97, 0.96, 0.94, 1]);
-      P.over(ellipse(hx + side * 52, hy + 14, 9, 9), () => [...mix([0.16, 0.19, 0.22], S.hair, 0.4), 1]);
-      P.over(ellipse(hx + side * 52 + 3, hy + 11, 3.2, 3.2), () => [1, 1, 1, 1]);
-    }
-    // nose shadow and mouth
-    P.over(ellipse(hx, hy + 46, 12, 18), () => [...mix(S.skinLo, S.skin, 0.35), 1]);
-    P.over(capsule(hx - 26, hy + 76, hx + 26, hy + 76, 9), (x, y) => [...mix([0.62, 0.36, 0.34], S.skinLo, smooth(0.3, 0.9, (y - hy - 66) / 20) * 0.5), 1]);
-    // neck gaiter (keeps the "balaclava" part interactive)
-    P.over(rbox(720, hy + hry + 26, 84, 60, 40), (x, y) => {
-      const ribs = 0.5 + 0.5 * Math.sin(x * 0.26);
-      const c = mix([0.24, 0.27, 0.31], [0.44, 0.47, 0.51], ribs * 0.6);
-      return [...c, 1];
-    });
-    // goggle strap resting on the hood rim above the head
-    P.over(capsule(hx - hrx - 14, hy - hry + 46, hx - hrx - 52, hy - hry + 72, 9), () => [0.14, 0.17, 0.22, 1]);
-    P.over(capsule(hx + hrx + 14, hy - hry + 46, hx + hrx + 52, hy - hry + 72, 9), () => [0.14, 0.17, 0.22, 1]);
-  }
-
-  // ---- collar roll behind the neck ----
-  P.over(ellipse(720, S.shoulder + 14, shoulder(S.hem) * 0.62, 74), (x, y) => {
-    let c = shellShade(x, y, S.shell, S.hi, S.lo, { cx: 720, cy: S.shoulder + 14, rimAmt: 0.05, bands: 0.05 });
-    c = mix(c, S.lo, smooth(S.shoulder - 40, S.shoulder + 80, y) * 0.35);
-    return [...c, 1];
-  });
-
-  // ---- hood front rim (in front of the head) ----
-  P.over(xor(ellipse(S.hoodC[0], S.hoodC[1] - 10, S.hoodR[0] - 8, S.hoodR[1] - 6), ellipse(S.hoodC[0], S.hoodC[1] + 6, S.hoodR[0] - 62, S.hoodR[1] - 56)),
-    (x, y) => {
-      const t = clamp(0, (y - (S.hoodC[1] - S.hoodR[1])) / (S.hoodR[1] * 2), 1);
-      let c = shellShade(x, y, S.shell, S.hi, S.lo, { cx: S.hoodC[0], cy: S.hoodC[1], rimAmt: 0.06, bands: 0.05 });
-      c = mix(c, S.hi, 0.18 * smooth(0.2, 0.6, 1 - t));
-      return [...c, 1];
-    });
-
-  // ---- sling / chest bag ----
-  const bagY = male ? 666 : 748, bagX = male ? 862 : 856;
-  // wide sling band from the right shoulder across the chest
-  P.over(capsule(640, S.shoulder - 6, bagX - 30, bagY - 62, 30), (x, y) => {
-    const c = mix(S.strap, [0.24, 0.29, 0.36], Math.exp(-(((x - 700) / 60) ** 2 + ((y - S.shoulder - 80) / 70) ** 2)) * 0.35);
-    return [...c, 1];
-  });
-  P.over(rbox(bagX, bagY, male ? 134 : 102, male ? 96 : 108, 30), (x, y) => {
-    let c = mix(S.bag, [0.02, 0.03, 0.05], smooth(bagY, bagY + 110, y) * 0.45);
-    c = mix(c, [0.62, 0.68, 0.76], Math.exp(-(((x - bagX + 58) / 74) ** 2 + ((y - bagY - 50) / 64) ** 2)) * 0.30);
-    // flap seam
-    c = mix(c, [0.01, 0.02, 0.03], smooth(3, 1.2, Math.abs(y - bagY + 38)) * 0.75);
-    // webbing pull tab
-    const tab = rbox(bagX, bagY + 2, 15, 24, 7)(x, y);
-    c = mix(c, [0.86, 0.91, 0.96], smooth(1.2, -1, tab) * 0.55);
+  // ---- sling strap + chest bag ----
+  const bagX = hx + 116, bagY = S.shoulderY + 236;
+  P.over(capsule(hx + 18, S.shoulderY - 4, bagX - 46, bagY - 58, 21), () => [...S.strap, 1]);
+  P.over(rbox(bagX, bagY, 86, 92, 24), (x, y) => {
+    let c = mix(S.bag, [0.30, 0.36, 0.44], Math.exp(-(((x - bagX + 46) / 60) ** 2 + ((y - bagY - 56) / 58) ** 2)) * 0.30);
+    c = mix(c, [0.02, 0.02, 0.03], smooth(2.6, 1, Math.abs(y - bagY - 18)) * 0.6);   // flap seam
+    c = mix(c, [1, 0.42, 0.14], smooth(2.4, -1, Math.abs(Math.abs(x - bagX) - 18) - 4) * smooth(14, 6, Math.abs(y - bagY - 22)) * 0.85);
     return [...c, 1];
   });
 
@@ -345,10 +330,10 @@ function drawBoard(variant = 1) {
     const t = clamp(0, y / H, 1);
     let c = mix(shell, [0.02, 0.03, 0.05], smooth(0.4, 1, t) * 0.7);
     // print window: sun over a ridgeline, printed on the middle third of the board
-    const inPrint = smooth(300, 360, y) * (1 - smooth(1180, 1240, y));
-    const d = Math.hypot(x - cx + 6, y - 520);
-    if (inPrint > 0 && d < 150) c = mix(c, mix([1, 0.26, 0.05], [1, 0.62, 0.28], smooth(0, 150, d) * 0.9), inPrint);
-    if (inPrint > 0 && y > 300 && y < 1240) {
+    const inPrint = smooth(360, 420, y) * (1 - smooth(1060, 1120, y));
+    const d = Math.hypot(x - cx + 4, y - 560);
+    if (inPrint > 0 && d < 118) c = mix(c, mix([1, 0.24, 0.04], [1, 0.58, 0.22], smooth(0, 118, d) * 0.85), inPrint);
+    if (inPrint > 0 && y > 380 && y < 1120) {
       const ridge = 900 + Math.sin((x / W) * Math.PI * 1.7 + 0.6) * 70 + Math.sin(x * 0.041) * 34 + fbm(x * 0.02, 3.1, 4) * 70;
       if (y > ridge) {
         const ink = mix([0.86, 0.91, 0.97], [0.55, 0.62, 0.72], smooth(ridge, ridge + 220, y) * 0.75);
@@ -366,7 +351,7 @@ function drawBoard(variant = 1) {
     c = mix(c, [0.75, 0.80, 0.86], stripe * 0.10);
     // side bevel highlight
     const edge = clamp(0, (Math.abs(x - cx) - 190) / 56, 1);
-    c = mix(c, [0.85, 0.90, 0.96], Math.pow(edge, 2.4) * 0.55);
+    c = mix(c, [0.78, 0.84, 0.92], Math.pow(edge, 3.0) * 0.5);
     c = mix(c, [0.01, 0.02, 0.03], smooth(0.9, 1, edge) * 0.6);
     return [...c, 1];
   });
@@ -378,16 +363,28 @@ function drawBoard(variant = 1) {
 // ---------- cloud band 2304×768, tiles horizontally ----------
 function drawClouds() {
   const W = 2304, H = 768, P = new Plate(W, H);
+  // several overlapping cloud banks with soft, low-contrast edges; the band tiles because
+  // the noise period is the full width and the vertical profile fades at both edges
+  const banks = [
+    { y: 0.34, h: 0.30, scale: 2.6, seed: 0.0, a: 0.55 },
+    { y: 0.52, h: 0.34, scale: 4.1, seed: 3.7, a: 0.45 },
+    { y: 0.70, h: 0.30, scale: 6.2, seed: 7.1, a: 0.35 },
+  ];
   for (let y = 0; y < H; y++) {
+    const ny = y / H;
     for (let x = 0; x < W; x++) {
-      const nx = x / W, ny = y / H;
-      const n = tileNoise(x * 0.9, y * 0.9, W * 0.9, 5) * 0.62 + tileNoise(x * 2.6, y * 2.6, W * 2.6, 4) * 0.38;
-      const shape = smooth(0.46, 0.74, n) * smooth(0, 0.18, ny) * (1 - smooth(0.55, 1, ny));
-      const a = clamp(0, shape * 0.85, 0.9);
+      let a = 0, lum = 0;
+      for (const b of banks) {
+        const period = Math.max(2, Math.round(W / b.scale / 90));
+        const n = tileNoise(x / 90 + b.seed * period, y / 130 + b.seed, period, 5);
+        const profile = Math.exp(-(((ny - b.y) / b.h) ** 2) * 2.2);
+        const shape = smooth(0.48, 0.78, n) * profile;
+        if (shape > a) { a = shape; lum = 0.72 + 0.3 * smooth(0.5, 0.9, n); }
+      }
+      a = clamp(0, a * 0.8, 0.85);
       if (a <= 0.004) continue;
       const i = (y * W + x) * 4;
-      const shade = 0.72 + 0.28 * smooth(0.3, 0.9, n);
-      P.d[i] = 0.82 * shade + 0.18; P.d[i + 1] = 0.86 * shade + 0.14; P.d[i + 2] = 0.91 * shade + 0.09;
+      P.d[i] = 0.82 * lum + 0.12; P.d[i + 1] = 0.86 * lum + 0.10; P.d[i + 2] = 0.92 * lum + 0.06;
       P.d[i + 3] = a;
     }
   }

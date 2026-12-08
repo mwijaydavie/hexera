@@ -237,7 +237,7 @@ void main(){
   const BOARD_HIT = (x, y) => inR(x, y, 958, 1220, 332, 450) || inR(x, y, 1110, 1220, 450, 900);   // board above the shoulder and beside the arm
   const LOOKS = [
     // part boxes measured on the cut-out plates (image px × 0.9375, y + 32)
-    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 11%", eb: "Fresh snow line", h1: "Built for the whiteout<br>Worn every run",
+    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 24%", eb: "Fresh snow line", h1: "Built for the whiteout<br>Worn every run",
       tags: ["FRN 01 · Puff hood", "FRN 02 · Puffer + sling", "FRN 03 · Board"], to: ["545,300", "492,560", "1178,560"],
       pieces: [
         { name: "MIRROR GOGGLE", hit: (x, y) => inR(x, y, 600, 840, 165, 280), specs: ["Orange mirror lens for flat light", "Frameless wide view", "Lens swaps in seconds"] },
@@ -247,7 +247,7 @@ void main(){
         { name: "ALL-MOUNTAIN BOARD", hit: BOARD_HIT, specs: ["Directional powder shape", "Sintered base", "Quick-strap bindings"] },
         { name: "GLOSS PUFFER", hit: (x, y) => y > 372 && x > 252 && x < 1136 && inEl(x, y, 694, 960, 500, 640), specs: ["High-gloss ripstop face", "Plump quilted channels", "Two-way front zip"] },
       ] },
-    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 7%", eb: "Deep powder line", h1: "Built for the deep days<br>Worn every lift",
+    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 21%", eb: "Deep powder line", h1: "Built for the deep days<br>Worn every lift",
       tags: ["FRN 04 · Puff hood", "FRN 05 · Puffer + bag", "FRN 06 · Board"], to: ["545,300", "492,560", "1178,560"],
       pieces: [
         { name: "SILVER MIRROR GOGGLE", hit: (x, y) => inR(x, y, 620, 825, 140, 250), specs: ["Silver-blue mirror for bright sun", "Frameless wide view", "Lens swaps in seconds"] },
