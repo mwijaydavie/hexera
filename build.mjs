@@ -1,4 +1,4 @@
-import { mkdir, copyFile, readFile, rm } from 'node:fs/promises';
+import { mkdir, copyFile, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -30,4 +30,16 @@ for (const file of ['index.html', 'app.js', 'OFL-anybody.txt', 'OFL-bricolagegro
   await mkdir(dirname(fileURLToPath(destination)), { recursive: true });
   await copyFile(new URL(file, import.meta.url), destination);
 }
-console.log('Built FIRN in dist');
+// Open Graph consumers (WhatsApp, Facebook) want an absolute image URL. Keep the source
+// relative so the repo is host-agnostic, and inject the real one at build time.
+const siteUrl = (process.env.SITE_URL || 'https://hexera.vercel.app').replace(/\/$/, '');
+const indexPath = fileURLToPath(new URL('dist/index.html', import.meta.url));
+let html = await readFile(indexPath, 'utf8');
+const absolutise = (prop, path) => {
+  html = html.replace(new RegExp(`(<meta (?:property|name)="${prop}" content=")${path}(")`), `$1${siteUrl}/${path}$2`);
+};
+absolutise('og:image', 'og.jpg');
+html = html.replace('</head>', `<link rel="canonical" href="${siteUrl}/">\n</head>`);
+await writeFile(indexPath, html);
+
+console.log('Built FIRN in dist (' + siteUrl + ')');
