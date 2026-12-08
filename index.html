@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" class="js-anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIRN — Snow System 01</title>
+<meta name="description" content="FIRN ski shell system. Hover to unmask.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Bricolage"; src: url(assets/fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: block; }
+@font-face { font-family: "Anybody"; src: url(assets/fonts/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: block; }
+@font-face { font-family: "Instrument"; src: url(assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+
+:root { --bg: #FAFBFC; --mid: #46586E; --ink: #0B1A2E; --acc: #FF5A1F; --panel: #0F2036; --lt: #EEF3F8;
+  --s: 1; --fx: 0; --fy: 0; --k: 1; --u: calc(var(--k) * 1px); --colw: 0; --clx: 0; --crx: 0; --tagx: 0; --wmfs: 560; --wml: 70; --wmt: 60; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: "Instrument", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.lbl { font-family: "Instrument", system-ui, sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
+html.js-anim .rv { opacity: 0; }
+html.done .rv { opacity: 1; }
+
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; }
+#stage.hot { cursor: pointer; }
+/* sky is a plain gradient across the whole viewport, so no tier ever shows a seam */
+.sky { position: absolute; inset: -24px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 55%, #EEF2F6 100%); }   /* white sky (owner) */
+/* cut-out clouds (alpha from the ChatGPT clouds-on-black plate); they drift slowly sideways */
+.clouds { position: absolute; pointer-events: none; background-repeat: repeat-x; filter: brightness(.86) saturate(.3); }   /* pale grey so they read on the white sky */
+/* clouds.webp is the ChatGPT cloud band + its mirror, 2304×768, so it tiles without a seam */
+#cloudsFar { left: -24px; right: -24px; top: -60px; height: 768px; background-image: url(assets/img/clouds.webp); background-size: 2304px 768px; opacity: .8; animation: driftFar 160s linear infinite; }
+#mist { left: -60px; width: 1560px; top: 460px; height: 512px; background-image: url(assets/img/clouds.webp); background-size: 1536px 512px; opacity: .5; animation: driftNear 80s linear infinite; }
+@keyframes driftFar { to { background-position-x: -2304px; } }
+@keyframes driftNear { to { background-position-x: 1536px; } }
+@media (prefers-reduced-motion: reduce) { .clouds { animation: none; } }
+/* two-layer valley inside the frame (back: sky + peaks + route, front: pine band), image 1536×1024 → 1440×960 */
+.layer { position: absolute; left: -24px; top: 200px; width: 1488px; height: 992px; }   /* summits sit below the wordmark */
+.layer > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#back > img { filter: grayscale(.85) brightness(1.2) contrast(.92); }   /* near black-and-white, bright snowy range (owner) */
+#route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#route .rt { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0 10; opacity: .95; }
+#route mask path { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; }
+#route .trail { fill: none; stroke: var(--acc); stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(255, 90, 31, .7)); }
+.walker { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px rgba(255, 90, 31, .3), 0 0 14px rgba(255, 90, 31, .8);
+  offset-rotate: 0deg; opacity: 0; }
+.peak { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--ink); text-shadow: 0 0 10px rgba(255, 255, 255, .9), 0 0 2px rgba(255, 255, 255, .9); white-space: nowrap; }
+.peak i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px #fff; }
+.peak b { display: block; font: 700 max(13px, calc(26px / var(--s))) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: .01em; }
+.peak small { display: block; font-size: max(11px, calc(10.5px / var(--s))); margin-bottom: 3px; }
+.peak.lt { flex-direction: row; align-items: flex-end; gap: 10px; text-align: right; }
+/* board stands behind her, just past her left shoulder (viewer's right), real scale: ~27 cm wide ≈ 270 px next to her face */
+#board { position: absolute; left: 948px; top: 330px; width: 272px; filter: drop-shadow(-6px 10px 16px rgba(11, 26, 46, .3)); }
+#board img { width: 100%; height: auto; display: block; }
+
+#frame { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0;
+  transform: translate(calc(var(--fx) * 1px), calc(var(--fy) * 1px)) scale(var(--s)); }
+.full { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; overflow: visible; }
+
+#wm { position: absolute; left: calc(var(--wml) * 1px); top: calc(var(--wmt) * 1px); font: 900 calc(var(--wmfs) * 1px) / 1 "Anybody", sans-serif;
+  font-stretch: 150%; color: #0B0B0D; white-space: nowrap; }   /* black wordmark on the white sky (owner) */
+#wm .slice { position: absolute; left: 0; top: 0; }
+/* glass panels exactly as in the prompt (5.3), in em of the wordmark; their own layer sits in front of the mountains,
+   so the blur takes in both the letters and the peaks. Positions follow the FIRN glyphs (set in app.js). */
+#wmGlass { position: absolute; left: calc(var(--wml) * 1px); top: calc(var(--wmt) * 1px); width: 0; height: 0; font-size: calc(var(--wmfs) * 1px); }
+/* Frosted garment label and season pass, aligned across the wordmark */
+.glass { position: absolute; top: var(--gt, .56em); height: .27em; border-radius: .038em; padding: .032em .042em; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(150deg, rgba(252, 254, 255, .94), rgba(236, 243, 251, .72) 65%, rgba(245, 249, 254, .83));
+  -webkit-backdrop-filter: blur(18px) saturate(110%); backdrop-filter: blur(18px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, .92); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 10px 26px -14px rgba(11, 26, 46, .38); color: var(--ink); }
+.glass i { font: 600 max(10px, .029em) / 1.2 "Instrument", sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+.glass b { font: 700 max(15px, .058em) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: -.005em; }
+.glass .row { display: flex; justify-content: space-between; align-items: center; gap: .03em; }
+#g1 { left: var(--g1l, .1em); width: .62em; }
+#g2 { left: var(--g2l, 3em); width: .55em; }
+#g2 b { font-size: max(13px, .045em); white-space: nowrap; }
+#g2 .bars { width: .14em; height: .03em; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px, var(--ink) 6px 7px, transparent 7px 10px); opacity: .8; }
+html.js-anim #wm .band { opacity: 0; }
+html.done #wm .band { opacity: 1; }
+
+#model { position: absolute; left: var(--model-left, 0px); top: var(--model-top, 32px); width: var(--model-width, 1440px); height: var(--model-height, 960px); }
+#model img, #model canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#model canvas { opacity: 0; transition: opacity .2s; }
+#model.gl canvas { opacity: 1; }
+#model.gl img { visibility: hidden; }
+
+#deco { stroke: var(--mid); fill: none; }
+#deco * { vector-effect: non-scaling-stroke; }
+#tags { position: absolute; left: calc(var(--tagx) * 1px); top: 0; }
+#tags svg { stroke: var(--mid); fill: none; }
+#tags svg * { vector-effect: non-scaling-stroke; }
+#tags svg circle { fill: var(--acc); stroke: none; }
+.tag { position: absolute; display: flex; align-items: center; gap: .5em; white-space: nowrap; background: var(--acc); color: #fff;
+  font-size: max(11px, calc(11px / var(--s))); height: max(22px, calc(24px / var(--s))); padding: 0 .9em; border-radius: 99px; }
+.tag::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: #fff; }
+.tier-P.narrow #tags, .tier-S.narrow #tags { display: none; }
+
+/* HUD pinned to the viewport */
+.logo { position: absolute; left: max(16px, calc(40 * var(--u))); top: max(13px, calc(19 * var(--u)));   /* left edge = hint and wordmark; centred on the nav pill */ height: max(30px, calc(34 * var(--u))); padding: 0 max(12px, calc(14 * var(--u))) 0 max(8px, calc(9 * var(--u)));
+  background: var(--panel); border-radius: 99px; display: flex; align-items: center; gap: 8px; z-index: 5; text-decoration: none;
+  color: var(--lt); font: 800 max(14px, calc(16 * var(--u))) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: .04em; }
+.logo i { width: max(16px, calc(18 * var(--u))); height: max(16px, calc(18 * var(--u))); border-radius: 50%; background: var(--acc); box-shadow: inset 0 0 0 3px var(--panel), 0 0 0 1.5px var(--acc); }
+nav { position: absolute; left: 50%; top: max(12px, calc(18 * var(--u))); transform: translateX(-50%); display: flex; align-items: center; z-index: 5;
+  gap: max(18px, calc(40 * var(--u))); padding: 0 max(16px, calc(24 * var(--u))); height: max(32px, calc(36 * var(--u)));
+  border: 1px solid rgba(255, 255, 255, .8); border-radius: 99px; background: rgba(244, 248, 252, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+nav a { color: var(--ink); text-decoration: none; font-size: max(11px, calc(11 * var(--u))); padding: 8px 0; }
+nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
+.tier-P nav { left: auto; right: 16px; transform: none; gap: 16px; }
+
+.card { position: absolute; right: max(16px, calc(40 * var(--u))); bottom: max(16px, calc(55 * var(--u)));   /* right edge = wordmark end; bottom = hint bottom */ width: min(calc(100vw - 32px), max(250px, calc(435 * var(--u)))); z-index: 4;
+  padding: max(14px, calc(30 * var(--u))) max(14px, calc(26 * var(--u))) max(16px, calc(40 * var(--u))) max(16px, calc(34 * var(--u)));
+  background: rgba(246, 249, 252, .8); -webkit-backdrop-filter: blur(24px) saturate(110%); backdrop-filter: blur(24px) saturate(110%); border: 1px solid rgba(255, 255, 255, .9); border-radius: 22px; }   /* denser, so the board's orange sun does not smear through */
+.card .eb { display: flex; align-items: center; gap: 8px; font-size: max(11px, calc(11 * var(--u))); color: var(--mid); margin-bottom: max(8px, calc(12 * var(--u))); }
+.card .eb::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+/* look pager on the eyebrow line, flush with the card's right edge */
+.pager { margin-left: auto; flex: none; display: flex; align-items: center; gap: 6px; color: var(--ink); letter-spacing: .08em; white-space: nowrap; }
+.card .ebt { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.narrow #wmGlass { display: none; }   /* on small phones the tokens would be too small to read */
+.pager b { font-weight: 700; color: var(--acc); }
+.pager button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(11, 26, 46, .18); background: rgba(255, 255, 255, .6); color: var(--ink); font: 500 16px/1 system-ui, sans-serif; cursor: pointer; display: grid; place-items: center; padding: 0 0 2px; }
+.pager button:hover, .pager button:focus-visible { background: var(--acc); border-color: var(--acc); color: #fff; outline: none; }
+.card h1 { font: 700 max(18px, calc(38 * var(--u))) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: -.01em; color: var(--ink); }
+.hint { position: absolute; left: max(16px, calc(40 * var(--u))); bottom: max(16px, calc(55 * var(--u))); width: max-content; max-width: calc(100vw - 32px); z-index: 4;
+  background: rgba(15, 32, 54, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--lt); border-radius: 99px; display: flex; align-items: center; gap: max(12px, calc(14 * var(--u)));
+  padding: max(7px, calc(8 * var(--u))) max(20px, calc(26 * var(--u))) max(7px, calc(8 * var(--u))) max(7px, calc(8 * var(--u))); box-shadow: 0 14px 40px -18px rgba(11, 26, 46, .6); }
+/* a live preview of the trick: her face swaps masked ↔ unmasked inside a ring that sweeps in the accent colour */
+.hint .demo { position: relative; flex: none; width: max(44px, calc(56 * var(--u))); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: var(--ta, url(assets/img/a.webp)) var(--tp, 50% 11%) / 640% auto no-repeat; }
+.hint .demo::before { content: ""; position: absolute; inset: 0; background: var(--tb, url(assets/img/b.webp)) var(--tp, 50% 11%) / 640% auto no-repeat; animation: swap 4s ease-in-out infinite; }
+.hint .demo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 2.5px; background: conic-gradient(var(--acc) 0 30%, rgba(255, 90, 31, .15) 30%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spin 2s linear infinite; }
+@keyframes swap { 0%, 35% { clip-path: circle(0 at 50% 50%); } 55%, 85% { clip-path: circle(75% at 50% 50%); } 100% { clip-path: circle(0 at 50% 50%); } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .hint .demo::before, .hint .demo::after { animation: none; } }
+.hint b { display: block; font: 700 max(15px, calc(19 * var(--u))) / 1.15 "Bricolage", sans-serif; font-stretch: 75%; text-transform: none; letter-spacing: 0; }
+.hint p { font-size: max(10.5px, calc(10 * var(--u))); line-height: 1.5; white-space: nowrap; opacity: .72; margin-top: 3px; text-wrap: balance; }
+.tier-S #peaks { display: none; }   /* short landscape: the kit tags need that space; the route still shows */
+@media (max-width: 420px) { .hint p { white-space: normal; } .hint { width: auto; } }
+.tier-S .card { left: 16px; right: auto; top: 60px; bottom: auto; width: calc(var(--colw) * 1px); }
+.tier-S .card h1 { font-size: 19px; }
+.tier-S .hint { left: 16px; bottom: 14px; width: calc(var(--colw) * 1px); min-width: 0; }
+.tier-S .hint p { white-space: normal; }
+.tier-P .card { left: 16px; right: auto; top: 64px; bottom: auto; }
+.tier-P .hint { left: 16px; bottom: auto; top: calc(var(--hintTop, 200) * 1px); }
+
+#tip { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .16s; }
+#tip.on { opacity: 1; }
+#tip b { display: inline-block; background: var(--acc); color: #fff; font-size: 11px; padding: 6px 11px; border-radius: 99px 99px 99px 4px; }
+#tip span { display: block; margin-top: 3px; background: var(--panel); color: var(--lt); font-size: 10.5px; padding: 6px 11px; border-radius: 4px 99px 99px 99px; }
+#tip span em { font-style: normal; color: var(--acc); }
+#spec { position: fixed; left: 0; top: 0; width: 260px; z-index: 41; background: var(--panel); color: var(--lt); padding: 18px 20px 14px; border-radius: 18px; opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .2s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+#spec.on { opacity: 1; transform: none; pointer-events: auto; }
+#spec h2 { display: flex; align-items: center; gap: 10px; font-size: 12px; padding-right: 30px; }
+#spec h2::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); flex: none; }
+#spec ul { list-style: none; padding: 0; margin-top: 12px; }
+#spec li { font-size: 11px; letter-spacing: .08em; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+#spec button { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--lt); font: 400 16px/1 sans-serif; cursor: pointer; }
+#spec button:hover, #spec button:focus-visible { background: var(--acc); color: #fff; outline: none; }
+
+#ld { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+#ld .st { position: absolute; left: 0; width: 100%; height: 10.2%; background: #0B1A2E; }
+#ld .w { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 800 clamp(44px, 8vw, 96px) / 1 "Bricolage", sans-serif; font-stretch: 75%; color: var(--acc); letter-spacing: .02em; }
+#ld .w span { position: relative; display: inline-block; opacity: 0; }
+#ld .w .gh { position: absolute; left: -.2em; top: -.12em; color: rgba(255, 90, 31, .35); }
+#ld .bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  #ld { display: none; }
+  html.js-anim .rv, html.js-anim #wm .band { opacity: 1; }
+  #tip, #spec, #model canvas { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="FIRN ski shell hero">
+  <div class="sky rv" id="tex"></div>
+  <div class="clouds rv" id="cloudsFar"></div>
+  <div id="frame">
+    <div id="wm" aria-hidden="true"><span class="band">FIRN</span></div>
+    <div class="layer rv" id="back">
+      <img src="assets/img/mountains.webp" alt="" aria-hidden="true">
+      <svg id="route" aria-hidden="true"><defs><mask id="rtMask" maskUnits="userSpaceOnUse"><path id="rtDraw"/></mask></defs><path class="rt" id="rtPath" mask="url(#rtMask)"/><path class="trail" id="rtTrail"/></svg>
+      <div class="walker" id="walker"></div>
+    </div>
+    <div class="clouds rv" id="mist"></div>
+    <div class="layer rv" id="front"><img src="assets/img/mtn-front.webp" alt="" aria-hidden="true"></div>
+    <div id="wmGlass" aria-hidden="true">
+      <div class="glass rv" id="g1"><span class="row"><i>FRN-SS01</i><i>26/27</i></span><b>Snow system</b><i>Shell · Hood · Sling</i></div>
+      <div class="glass rv" id="g2"><i>Season pass</i><b>Firnspitze → Weisskamm</b><span class="row"><i>N° 0412</i><span class="bars"></span></span></div>
+    </div>
+    <div id="peaks"></div>
+    <div id="board" class="rv"><img src="assets/img/board.webp" alt="Snowboard with an orange sun and mountain print standing behind the model"></div>
+    <div id="model" class="rv"><img id="imgA" src="assets/img/a.webp" alt="Model in a hooded ski shell, mirrored orange goggles and a knit balaclava, with a black sling pack" width="1536" height="1024"><canvas id="gl" aria-hidden="true"></canvas></div>
+    <div id="tags">
+      <svg class="full rv" viewBox="0 0 1440 900" aria-hidden="true"><!-- leaders end on the hood fabric and on the shell's shoulder (measured on the model plate) -->
+        <g id="leaders" stroke="var(--ink)" stroke-opacity=".75"></g></svg>
+      <!-- leader lines are drawn from each pill's real edge to data-to (a point on the hood, the shell, the board) -->
+      <span class="tag lbl rv" style="left:262px;top:380px" data-to="545,300">FRN 01 · Puff hood</span>
+      <span class="tag lbl rv" style="left:262px;top:430px" data-to="492,560">FRN 02 · Puffer + sling</span>
+      <span class="tag lbl rv" style="left:1240px;top:600px" data-to="1178,560" data-side="left">FRN 03 · Board</span>
+    </div>
+  </div>
+
+  <a class="logo rv" href="./" aria-label="FIRN home"><i></i>FIRN</a>
+  <nav class="lbl rv"><a href="#">Shop</a><a href="#">Tech</a><a href="#">Journal</a></nav>
+  <section class="card rv" aria-label="Collection">
+    <span class="eb lbl"><span class="ebt">Fresh snow line</span>
+      <span class="pager"><button type="button" data-dir="-1" aria-label="Previous look">‹</button><b id="pagerN">01</b><span>/ 02</span><button type="button" data-dir="1" aria-label="Next look">›</button></span></span>
+    <h1>Built for the whiteout<br>Worn every run</h1>
+  </section>
+  <div class="hint lbl rv"><span class="demo" aria-hidden="true"></span><div><b id="hintT">Move over her face to unmask</b><p>Click a piece for specs · drag on touch</p></div></div>
+</main>
+<div id="tip" class="lbl" aria-hidden="true"><b></b><span>Click to view <em>specs</em></span></div>
+<div id="spec" class="lbl" role="dialog" aria-modal="false" aria-labelledby="specT"><button type="button" aria-label="Close">×</button><h2 id="specT"></h2><ul></ul></div>
+<div id="ld" aria-hidden="true"><div class="w"></div><div class="bar"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

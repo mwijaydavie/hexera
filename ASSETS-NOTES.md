@@ -1,0 +1,52 @@
+# FIRN — asset status
+
+The reference build downloads its media from `media.prettysites.io`. That host is **not reachable from the
+sandbox this project was assembled in** (connections to `media.prettysites.io:443` are reset), so the nine
+photographic plates were generated locally as stand-ins. Everything else is the original source.
+
+## What is original
+
+| File | Verification |
+| --- | --- |
+| `assets/fonts/anybody.woff2` | SHA-256 matches `assets.json` (`041c67…2354`, 56,888 bytes) |
+| `assets/fonts/bricolage-grotesque.woff2` | SHA-256 matches `assets.json` (`a75688…3f8e`, 131,548 bytes) |
+| `assets/fonts/instrument-sans.woff2` | SHA-256 matches `assets.json` (`8b74e9…caf2`, 57,332 bytes) |
+| `index.html`, `app.js` | verbatim reference source |
+| `OFL-*.txt` | SIL Open Font License texts shipped with the fonts |
+
+The three fonts were recovered byte-for-byte from the official Fontsource packages
+(`@fontsource-variable/anybody@5.3.1`, `…/bricolage-grotesque@5.3.1`, `…/instrument-sans@5.3.1`,
+file `*-latin-standard-normal.woff2`). They hash identically to the reference manifest, so the
+wordmark measurement, glass tokens and type sizes are exact.
+
+## What is a stand-in
+
+These nine files are procedurally generated artwork in the same dimensions the source expects:
+
+| File | Size | Slot |
+| --- | --- | --- |
+| `assets/img/a.webp` | 1440×960 | look 01, masked (model plate, alpha) |
+| `assets/img/b.webp` | 1440×960 | look 01, unmasked |
+| `assets/img/m-a.webp` | 1440×960 | look 02, masked |
+| `assets/img/m-b.webp` | 1440×960 | look 02, unmasked |
+| `assets/img/board.webp` | 544×2048 | board behind the model (alpha) |
+| `assets/img/board2.webp` | 544×2048 | board for look 02 |
+| `assets/img/clouds.webp` | 2304×768 | cloud band (tiles horizontally, alpha) |
+| `assets/img/mountains.webp` | 1536×1024 | valley back plate |
+| `assets/img/mtn-front.webp` | 1536×1024 | pine band in front (alpha) |
+
+They keep the crop geometry, anchoring and hit-test boxes the reference uses, so every interaction
+(unmask trail, part tips, spec cards, look pager) works. They are clearly flat poster artwork, not
+photography.
+
+## Restoring the originals
+
+From a network where `media.prettysites.io` resolves:
+
+```sh
+npm run assets    # downloads + verifies every file in assets.json, replacing the stand-ins
+npm run build
+```
+
+`assets.json` keeps the original URL, byte count and SHA-256 for every file; `build.mjs` accepts either
+the original bytes or the recorded stand-in bytes, and prints which ones are in use.
