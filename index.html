@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FIRN — Snow System 01</title>
-<meta name="description" content="FIRN ski shell system. Hover to unmask.">
+<title>FIRN — Snow System 01 · made by Altraware Technology</title>
+<meta name="description" content="FIRN ski shell system — made by Altraware Technology, Dar es Salaam. Hover to unmask.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -99,6 +99,20 @@ html.done #wm .band { opacity: 1; }
   background: var(--panel); border-radius: 99px; display: flex; align-items: center; gap: 8px; z-index: 5; text-decoration: none;
   color: var(--lt); font: 800 max(14px, calc(16 * var(--u))) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: .04em; }
 .logo i { width: max(16px, calc(18 * var(--u))); height: max(16px, calc(18 * var(--u))); border-radius: 50%; background: var(--acc); box-shadow: inset 0 0 0 3px var(--panel), 0 0 0 1.5px var(--acc); }
+/* Altraware maker strip: real contacts only, sits under the nav pill */
+.maker { position: absolute; left: 50%; top: calc(max(12px, calc(18 * var(--u))) + max(32px, calc(36 * var(--u))) + 8px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; z-index: 5; padding: 3px; border-radius: 99px;
+  background: rgba(244, 248, 252, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .8); }
+.maker a { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 99px; text-decoration: none; color: var(--ink);
+  font-size: max(9.5px, calc(9.5 * var(--u))); letter-spacing: .1em; white-space: nowrap; }
+.maker a b { font-weight: 700; letter-spacing: .04em; }
+.maker a i { font-style: normal; width: 5px; height: 5px; border-radius: 50%; background: var(--acc); flex: none; }
+.maker a:hover, .maker a:focus-visible { background: var(--acc); color: #fff; outline: none; }
+.maker a:hover i, .maker a:focus-visible i { background: #fff; }
+.maker .sep { width: 1px; height: 12px; background: rgba(11, 26, 46, .18); }
+.tier-S .maker, .tier-P .maker { display: none; }
+@media (prefers-reduced-motion: reduce) { .maker { transition: none; } }
+
 nav { position: absolute; left: 50%; top: max(12px, calc(18 * var(--u))); transform: translateX(-50%); display: flex; align-items: center; z-index: 5;
   gap: max(18px, calc(40 * var(--u))); padding: 0 max(16px, calc(24 * var(--u))); height: max(32px, calc(36 * var(--u)));
   border: 1px solid rgba(255, 255, 255, .8); border-radius: 99px; background: rgba(244, 248, 252, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -119,6 +133,13 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
 .pager button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(11, 26, 46, .18); background: rgba(255, 255, 255, .6); color: var(--ink); font: 500 16px/1 system-ui, sans-serif; cursor: pointer; display: grid; place-items: center; padding: 0 0 2px; }
 .pager button:hover, .pager button:focus-visible { background: var(--acc); border-color: var(--acc); color: #fff; outline: none; }
 .card h1 { font: 700 max(18px, calc(38 * var(--u))) / 1 "Bricolage", sans-serif; font-stretch: 75%; letter-spacing: -.01em; color: var(--ink); }
+/* maker credit inside the copy card: the studio's real link, never a dead button */
+.made { display: inline-flex; align-items: center; gap: 7px; margin-top: max(10px, calc(12 * var(--u))); padding: 5px 10px 5px 8px; border-radius: 99px;
+  border: 1px solid rgba(11, 26, 46, .16); background: rgba(255, 255, 255, .55); text-decoration: none; color: var(--mid);
+  font: 600 max(9.5px, calc(9.5 * var(--u))) / 1.2 "Instrument", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.made i { width: 6px; height: 6px; border-radius: 50%; background: var(--acc); flex: none; }
+.made:hover, .made:focus-visible { color: #fff; background: var(--acc); border-color: var(--acc); outline: none; }
+.made:hover i, .made:focus-visible i { background: #fff; }
 .hint { position: absolute; left: max(16px, calc(40 * var(--u))); bottom: max(16px, calc(55 * var(--u))); width: max-content; max-width: calc(100vw - 32px); z-index: 4;
   background: rgba(15, 32, 54, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--lt); border-radius: 99px; display: flex; align-items: center; gap: max(12px, calc(14 * var(--u)));
   padding: max(7px, calc(8 * var(--u))) max(20px, calc(26 * var(--u))) max(7px, calc(8 * var(--u))) max(7px, calc(8 * var(--u))); box-shadow: 0 14px 40px -18px rgba(11, 26, 46, .6); }
@@ -201,12 +222,19 @@ nav a:hover, nav a:focus-visible { color: var(--acc); outline: none; }
     </div>
   </div>
 
-  <a class="logo rv" href="firn.html" aria-label="FIRN home"><i></i>FIRN</a>
-  <nav class="lbl rv"><a href="index.html">Altraware studio</a><a href="#">Shop</a><a href="#">Tech</a><a href="#">Journal</a></nav>
+  <a class="logo rv" href="https://altra.tanzaniareach.com/" target="_blank" rel="noopener" aria-label="Altraware Technology — FIRN site, made by Altraware"><i></i>ALTRAWARE</a>
+  <nav class="lbl rv" aria-label="Altraware contact"><a href="https://altra.tanzaniareach.com/" target="_blank" rel="noopener">Studio</a><a href="https://altra.tanzaniareach.com/services">Services</a><a href="https://altra.tanzaniareach.com/impact">Work</a><a href="https://altra.tanzaniareach.com/contact">Contact</a></nav>
+  <div class="maker lbl rv" aria-label="Altraware contacts">
+    <a href="tel:+255792867427"><i></i><b>+255 792 867 427</b></a><span class="sep"></span>
+    <a href="mailto:altrawaretechnology@gmail.com"><i></i><b>altrawaretechnology@gmail.com</b></a><span class="sep"></span>
+    <a href="https://wa.me/255792867427?text=Habari%20Altraware%20%E2%80%94%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener"><i></i><b>WhatsApp</b></a>
+    <span class="sep"></span><a href="https://maps.google.com/maps?api=1&query=Altraware+Technology,+Dar+es+Salaam,+Tanzania" target="_blank" rel="noopener"><i></i><b>Dar es Salaam</b></a>
+  </div>
   <section class="card rv" aria-label="Collection">
     <span class="eb lbl"><span class="ebt">Fresh snow line</span>
       <span class="pager"><button type="button" data-dir="-1" aria-label="Previous look">‹</button><b id="pagerN">01</b><span>/ 02</span><button type="button" data-dir="1" aria-label="Next look">›</button></span></span>
     <h1>Built for the whiteout<br>Worn every run</h1>
+    <a class="made" href="https://altra.tanzaniareach.com/" target="_blank" rel="noopener"><i></i>Made by Altraware Technology</a>
   </section>
   <div class="hint lbl rv"><span class="demo" aria-hidden="true"></span><div><b id="hintT">Move over her face to unmask</b><p>Click a piece for specs · drag on touch</p></div></div>
 </main>

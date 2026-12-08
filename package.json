@@ -1,13 +1,11 @@
 {
-  "name": "altraware",
+  "name": "firn",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "assets": "node download-assets.mjs",
     "build": "node build.mjs",
-    "plates": "node scripts/make-standin-plates.mjs",
-    "plates:services": "node scripts/make-plates.mjs",
-    "check": "node build.mjs && node tools/lint-pages.mjs"
+    "plates": "node scripts/make-standin-plates.mjs"
   }
 }
