@@ -9,24 +9,25 @@ the build instead of shipping.
 
 | File | Size | What it is |
 | --- | --- | --- |
-| `a.webp` | 1440×960 | look 01, indigo kanga + kilemba, headwrap **on** |
-| `b.webp` | 1440×960 | look 01, the same woman with the headwrap **off** |
-| `m-a.webp` | 1440×960 | look 02, burnt-orange kitenge dress, headwrap **on** |
-| `m-b.webp` | 1440×960 | look 02, the same woman with the headwrap **off** |
-| `board.webp`, `board2.webp` | 544×2048 | the bolt of kanga standing beside her |
+| `a.webp` | 1440×960 | look 01, indigo trouser suit, blazer **on** |
+| `b.webp` | 1440×960 | look 01, the same woman with the blazer **off** |
+| `m-a.webp` | 1440×960 | look 02, terracotta kitenge midi dress |
+| `m-b.webp` | 1440×960 | look 02, the same woman with an indigo blazer **added** |
+| `board.webp`, `board2.webp` | 544×2048 | the bolt of cloth standing beside her |
 | `mountains.webp` | 1536×1024 | the Dar es Salaam skyline across the harbour |
 | `mtn-front.webp` | 1536×1024 | dhows, palms and shop awnings in the near band |
-| `clouds.webp` | 2304×768 | the cloud band (a stand-in; not re-shot) |
+| `clouds.webp` | 2304×768 | the tropical sky band |
 
 The four model plates come from two studio frames per look, shot on chroma-key green. They are cut
 out with a chroma matte (a green-excess axis, median + Gaussian cleaned, tightened with a levels
 curve), despiiled, and colour-unmixed against the sampled background so the edges do not carry a
-green fringe onto the white sky. Each is composed onto the 1440×960 plate so her crown sits at
-image y 40 and her feet at y 940 — the geometry `app.js` writes its hit boxes against.
+green fringe onto the white sky. Each is composed onto the 1440×960 plate with her crown at image
+y 118 — deliberately *below* the wordmark's cap line at y 239, so the caps never cut across her
+face — and her feet at y 939.
 
-The matching bare-head frames matter: the unmask trail switches `a`→`b` under the pointer. A
-different model, or a zoomed crop of the same file, would read as a glitch. It is the same woman,
-same pose, same bag, same light, with the wrap taken off.
+The paired frames matter: the unmask trail switches `a`→`b` under the pointer. It has to be the
+same woman in the same pose in a different state of dress (blazer off, blazer on), not a different
+model and not a zoom.
 
 ## The hotspots
 
@@ -35,11 +36,11 @@ layout converts a click back through the model transform, so they survive every 
 
 | Look | Pieces |
 | --- | --- |
-| 01 | Kilemba · Vito vya dhababu · Mkobali wa bega · Mkano wa kanga · Kanga ya indigo · Boti ya kitambaa |
-| 02 | Kilemba · Vito vya dhababu · Shuka ya kitenge · Mikono ya shuka · Viatu vya ngozi · Boti ya kitambaa |
+| 01 | Blauzi ya hariri · Viatu vya block · Suruali ya ofisi · Kansuli ya indigo · Boti ya kitambaa |
+| 02 | Mikono ya gauni · Viatu vya kisigino · Blaza ya indigo · Gauni la kitenge · Boti ya kitambaa |
 
-Order matters — `PIECES.find()` takes the first match, so the bag is tested before the knot and the
-knot before the kanga body.
+`PIECES.find()` takes the **first** match, so the list is ordered small-to-large: the blouse is
+tested before the blazer that covers it, the shoes before the trousers that end above them.
 
 ## Fonts
 
