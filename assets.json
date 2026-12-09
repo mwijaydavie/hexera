@@ -39,8 +39,8 @@
     "sha256": "3ebe6a42d52bfa988496be717eac3f45b28bbcc85d52b5d706fba89c5d2ee87a",
     "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
     "generated": {
-      "bytes": 74568,
-      "sha256": "a49ea8270d9960e0bc3107254eea8d1f6e8a2c222be9091179d66a6cc8de91f7",
+      "bytes": 34524,
+      "sha256": "1443feba8bf5010ab6b863195915f0f066b12c7182d3b4972aff2b4c8a70f0ee",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   },
@@ -51,8 +51,8 @@
     "sha256": "c406145476705b73e624b254606540eb022841e90e7f9de1234a58bee2e3f3a5",
     "origin": "original media.prettysites.io (unreachable from this environment \u2014 see ASSETS-NOTES.md)",
     "generated": {
-      "bytes": 72322,
-      "sha256": "60565fee9d0319560eedfb453529026c94374a8bb4483573da1228e5f43a7f82",
+      "bytes": 36338,
+      "sha256": "2c358a1dd733da99c28fceb25a5487d72ac08c2489b95b9cca7cd42e90c6184c",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   },
@@ -67,8 +67,8 @@
       "sha256": "754c3babb73029430c8f9e8e5f38000b06cb277e7775a1c7600a76ea0d13a7f1"
     },
     "generated": {
-      "bytes": 80012,
-      "sha256": "7d956efa210dedca7a62f7f4192b174d58e9e77e4305f8cd284a232057170cb4",
+      "bytes": 103270,
+      "sha256": "176146cd1ff5e6cb452c08d9fca004daa62195df8bfe2af08736041503a408dd",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   },
@@ -83,8 +83,8 @@
       "sha256": "2ae9b48035da067898d3dbf2b768bab8943cddcfa3b6feaba6ba714d41d30cd8"
     },
     "generated": {
-      "bytes": 80012,
-      "sha256": "7d956efa210dedca7a62f7f4192b174d58e9e77e4305f8cd284a232057170cb4",
+      "bytes": 103270,
+      "sha256": "176146cd1ff5e6cb452c08d9fca004daa62195df8bfe2af08736041503a408dd",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   },
@@ -115,8 +115,8 @@
       "sha256": "f1730576a40341d996611210b77264960846d8645213dab6df64e24732263011"
     },
     "generated": {
-      "bytes": 77650,
-      "sha256": "5f089d6456a8bb587edc45143bf231d7cb11c3ae25597e201e95d677d79aa1e4",
+      "bytes": 69416,
+      "sha256": "35d7cfb37d6240c8e854af18e24c75897e4ecdcff9c9a8ba2269c22a55895aca",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   },
@@ -131,8 +131,8 @@
       "sha256": "98e5f94737f4caf6fd4197e8bffb7e31b9e445233aac8c1f5dff2b937c366b4f"
     },
     "generated": {
-      "bytes": 72080,
-      "sha256": "2695e95c55100acdb8a84ec2893883734ce2e14f8706879cff3b72d22c89c131",
+      "bytes": 53226,
+      "sha256": "41cdd9bfe0e8a78562bad36bcf3d82a7ef2e7f137ecacfe76b30f3135ba74a31",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   },
@@ -163,8 +163,8 @@
       "sha256": "9550ed1e1c0afe5a26aeb5160c109a2d2ca63ec9107b29c19509dfff92eed71d"
     },
     "generated": {
-      "bytes": 16748,
-      "sha256": "d8e9b87654f2fd2283e20f993b6b327cbae35878aa92376ac4418a16fed4b14d",
+      "bytes": 16696,
+      "sha256": "1cb587ee564fb19cf7d027e472e5b492ada13c4230bca7b4880604cb71769a9f",
       "what": "AI-generated plate (see ASSETS-NOTES.md)"
     }
   }

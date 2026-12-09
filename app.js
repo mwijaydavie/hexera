@@ -8,7 +8,7 @@
   const MT = 32, MW = 1440, MH = 960;            // original plate geometry in frame px
   const modelAnchor = { x: MW / 2, y: 900 };    // keep the base of both outfits against the bottom of the scene
   const TW = 360, TH = 240;                       // trail buffer, same aspect as the model box
-  const CROWN = 40;                               // plate y of the top of her head, in both looks
+  const CROWN = 118;                              // plate y of the top of her head, in both looks
   const clamp = (a, v, b) => Math.max(a, Math.min(b, v));
   let s = 1, fx = 0, fy = 0, k = 1, tier = "L", modelScale = .87, tagOffset = 0;
   const scaleModelPoint = (x, y, factor) => [modelAnchor.x + (x - modelAnchor.x) * factor, modelAnchor.y + (y - modelAnchor.y) * factor];
@@ -20,7 +20,7 @@
   const imgToFrame = ([x, y]) => [x * LS + LX, y * LS + LY];
   // two real landmarks behind the collection: the harbour side and the city side
   // labels ride on the skyline the back plate actually draws (image px, 1536x1024)
-  const PEAKS = [{ at: [366, 390], name: "Kariakoo", m: "Soko kuu", side: "left" }, { at: [1252, 358], name: "Bahari", m: "Indiani" }];
+  const PEAKS = [{ at: [356, 330], name: "Kariakoo", m: "Soko kuu", side: "left" }, { at: [1252, 330], name: "Bahari", m: "Indiani" }];
   // climb from the valley up the left face to Kibo, along the ridge behind the model and the board, up to Mawenzi
   // (the climb stays left of the kit tags: x < 262 below y 400)
   const ROUTE = [[96, 470], [150, 438], [205, 405], [250, 372], [300, 345], [348, 330], [390, 322], [520, 330], [620, 390], [780, 418], [950, 430], [1120, 420], [1260, 380], [1350, 336], [1420, 308]];
@@ -245,31 +245,28 @@ void main(){
   const inEl = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
   const inR = (x, y, x0, x1, y0, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
   // ---- looks: swipe / drag / arrow keys / the pager switch the whole outfit, its board, copy, tags and specs ----
-  const BOARD_HIT = (x, y) => inR(x, y, 955, 1215, 345, 850);   // the bolt of cloth beside her arm
+  const BOARD_HIT = (x, y) => inR(x, y, 955, 1215, 300, 880);   // the bolt of cloth beside her arm
   const LOOKS = [
-    // hit boxes measured on the cut-out plates, in plate pixels (1440x960, head top 40, feet 940)
-    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 22%", eb: "Mkusanyiko wa kanga", h1: "Kanga halisi<br>Za Kariakoo",
-      tags: ["HEX 01 · Kilemba", "HEX 02 · Kanga", "HEX 03 · Boti"], to: ["745,120", "700,430", "1120,700"],
+    // boxes measured on the plate at 1440x960: crown 40, feet 939, ink width ~290
+    { a: "assets/img/a.webp", b: "assets/img/b.webp", board: "assets/img/board.webp", thumb: "50% 13%", eb: "Mkusanyiko wa ofisi", h1: "Suti za kike<br>Za kazi",
+      tags: ["HEX 01 · Kansuli", "HEX 02 · Suruali", "HEX 03 · Blauzi"], to: ["800,400", "700,600", "700,370"],
       pieces: [
-        // measured on the indigo plate: kilemba 695-786 x 0-120, vito 698-774 x 140-190,
-        // kanga 580-860 x 225-600, mkono wa bega 596-660 x 290-440, mikono 580-605 / 835-860 x 380-600
-        { name: "KILEMBA", hit: (x, y) => inEl(x, y, 740, 78, 62, 60), specs: ["Kitambaa cha kitenge, kimefungwa kwa mkono", "Rangi ya indigo isiyofifia kwa kufuliwa", "Kimo kimoja, kinatoshea kichwa chochote"] },
-        { name: "VITO VYA DHABABU", hit: (x, y) => inEl(x, y, 736, 165, 46, 26), specs: ["Dhababu halisi, si mchongo", "Pete ndogo ya kuzungushia sikio", "Jozi moja kwenye sanduku dogo"] },
-        { name: "MKOBALI WA BEGA", hit: (x, y) => inR(x, y, 596, 664, 290, 440), specs: ["Ngozi laini ya mbuzi", "Inatoshea simu, pasi na pochi", "Kamba inayorekebishwa"] },
-        { name: "MKANO WA KANGA", hit: (x, y) => inR(x, y, 690, 770, 232, 470), specs: ["Kifundo cha mkono, hakihitaji pini", "Hufungwa mara moja na kubaki imara", "Unaweza kuifungua kwa mkono mmoja"] },
-        { name: "KANGA YA INDIGO", hit: (x, y) => inR(x, y, 580, 860, 225, 600), specs: ["Kanga ya pamba, urefu wa mita mbili", "Rangi ya indigo na pindo la cream", "Inakuja na ujumbe wake uliopigwa"] },
+        // measured on the final plate (crown 118, feet 939). PIECES.find() takes the first
+        // match, so the small pieces come before the big ones they sit inside.
+        { name: "BLAUZI YA HARIRI", hit: (x, y) => inR(x, y, 690, 756, 296, 476), specs: ["Hariri ya pamba, laini kwenye ngozi", "Kola ya wazi kwa ofisi", "Nyeupe ya cream, haionekani chini ya kansuli"] },
+        { name: "VIATU VYA BLOCK", hit: (x, y) => inR(x, y, 584, 856, 884, 945), specs: ["Ngozi laini, kisigino cha block", "Nyayo laini ya mpira", "Saizi 35 hadi 42"] },
+        { name: "SURUALI YA OFISI", hit: (x, y) => inR(x, y, 594, 846, 576, 944), specs: ["Mkato wa moja kwa moja, urefu wa kifundo", "Kiuno cha ndani kinachobadilishwa", "Kitambaa kinachopumua mchana wote"] },
+        { name: "KANSULI YA INDIGO", hit: (x, y) => inR(x, y, 600, 860, 322, 590), specs: ["Pamba ya uzito wa kati, yenye mstari mwororo", "Lapeli nyembamba na mfuko mmoja wa kifua", "Inakuja na suruali inayolingana"] },
         { name: "BOTI YA KITAMBAA", hit: BOARD_HIT, specs: ["Kitenge kilichokunjwa, tayari kukatwa", "Mita sita kwa shuka moja", "Pindo lililoshonwa kwa mkono"] },
       ] },
-    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 20%", eb: "Mkusanyiko wa kitenge", h1: "Kitenge cha kushonwa<br>Kwa mkono",
-      tags: ["HEX 04 · Kilemba", "HEX 05 · Shuka", "HEX 06 · Boti"], to: ["722,110", "700,340", "1120,700"],
+    { a: "assets/img/m-a.webp", b: "assets/img/m-b.webp", board: "assets/img/board2.webp", thumb: "50% 15%", eb: "Mkusanyiko wa mchana", h1: "Gauni la kazi<br>Kwa mchana",
+      tags: ["HEX 04 · Gauni", "HEX 05 · Mkono", "HEX 06 · Blaza"], to: ["800,500", "700,380", "730,330"],
       pieces: [
-        // kilemba 665-777 x 0-130, shuka 567-872 x 200-690, vito 660-786 x 140-190,
-        // mikono 567-600 and 850-872 x 330-690, viatu 674-763 x 870-940
-        { name: "KILEMBA", hit: (x, y) => inEl(x, y, 720, 84, 64, 62), specs: ["Kitenge kikubwa cha rangi ya mchanga", "Kimefungwa kwa mkono, hakihitaji pini", "Kinaenda na shuka"] },
-        { name: "VITO VYA DHABABU", hit: (x, y) => inEl(x, y, 722, 170, 52, 26), specs: ["Dhababu halisi", "Pete ndogo ya kuzungushia sikio", "Jozi moja kwenye sanduku dogo"] },
-        { name: "SHUKA YA KITENGE", hit: (x, y) => inR(x, y, 590, 850, 210, 690), specs: ["Kitenge cha pamba, kilichoshonwa kwa mkono", "Kifua kilichobana, sketi yenye mikunjo", "Rangi ya mchanga na kahawia"] },
-        { name: "MIKONO YA SHUKA", hit: (x, y) => inR(x, y, 567, 620, 240, 330) || inR(x, y, 820, 872, 240, 330), specs: ["Mikono mifupi ya kifua", "Mshono wa ndani usioonekana", "Haishiki jasho"] },
-        { name: "VIATU VYA NGOZI", hit: (x, y) => inR(x, y, 660, 790, 860, 945), specs: ["Ngozi laini ya ng'ombe", "Nyayo laini ya mpira", "Saizi 36 hadi 42"] },
+        // measured on the final plate (crown 118, feet 939); small pieces first for the same reason
+        { name: "MIKONO YA GAUNI", hit: (x, y) => inR(x, y, 596, 692, 320, 402) || inR(x, y, 758, 852, 320, 402), specs: ["Mikono mifupi yenye umbo", "Mshono wa ndani usioonekana", "Haishiki jasho mchana"] },
+        { name: "VIATU VYA KISIGINO", hit: (x, y) => inR(x, y, 650, 800, 876, 945), specs: ["Ngozi laini ya rangi ya mchanga", "Kisigino cha 5 cm", "Saizi 35 hadi 42"] },
+        { name: "BLAZA YA INDIGO", hit: (x, y) => inR(x, y, 596, 700, 320, 630), specs: ["Inaenda na gauni na suruali", "Pamba ya uzito wa kati", "Inakunjwa ndani ya mfuko wake"] },
+        { name: "GAUNI LA KITENGE", hit: (x, y) => inR(x, y, 590, 850, 328, 770), specs: ["Kitenge cha pamba, kimekatwa kiunoni", "Sketi inayofunguka chini ya goti", "Inatoshea bila kupiga pasi kila siku"] },
         { name: "BOTI YA KITAMBAA", hit: BOARD_HIT, specs: ["Kitenge kilichokunjwa, tayari kukatwa", "Mita sita kwa shuka moja", "Pindo lililoshonwa kwa mkono"] },
       ] },
   ];
