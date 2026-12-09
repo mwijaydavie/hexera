@@ -97,6 +97,11 @@
     "standin": {
       "bytes": 102222,
       "sha256": "768fa90e3694c81a33b6c0cdcea356d79dd55ca9f802d902db92991e8eac990c"
+    },
+    "generated": {
+      "bytes": 109468,
+      "sha256": "0a74933742859334af814ee7ed7708f0bb16d45dbb01e6769663cca4e0dcaf71",
+      "what": "AI-free generated sky band (see ASSETS-NOTES.md)"
     }
   },
   {

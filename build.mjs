@@ -23,23 +23,49 @@ for (const asset of assets) {
 }
 
 await rm(new URL('dist/', import.meta.url), { recursive: true, force: true });
-// site furniture: icons, the share card, the manifest and the crawler files
+// Site furniture: icons, the share card, the manifest and the crawler files.
 const site = ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og.jpg', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml'];
-for (const file of ['index.html', 'app.js', 'OFL-anybody.txt', 'OFL-bricolagegrotesque.txt', 'OFL-instrumentsans.txt', ...site, ...assets.map(item => item.file)]) {
+for (const file of ['index.html', 'app.js', 'OFL-anybody.txt', 'OFL-bricolagegrotesque.txt', 'OFL-instrumentsans.txt', ...site]) {
   const destination = new URL('dist/' + file, import.meta.url);
   await mkdir(dirname(fileURLToPath(destination)), { recursive: true });
   await copyFile(new URL(file, import.meta.url), destination);
 }
+
+// Media gets a content hash in its filename. /assets/ is served immutable for a year, so a
+// stable URL for mutable bytes means a returning visitor keeps the old picture forever
+// (this happened: new plates, a year-old browser cache, a green vector man on a 2026 page).
+// A hash in the name makes every change a new URL; the old one can be cached and forgotten.
+const fingerprints = new Map();
+for (const asset of assets) {
+  const data = await readFile(new URL(asset.file, import.meta.url));
+  const hash = createHash('sha256').update(data).digest('hex').slice(0, 8);
+  const hashed = asset.file.replace(/(\.[a-z0-9]+)$/, '.' + hash + '$1');
+  const destination = new URL('dist/' + hashed, import.meta.url);
+  await mkdir(dirname(fileURLToPath(destination)), { recursive: true });
+  await writeFile(destination, data);
+  fingerprints.set(asset.file, hashed);
+}
+
 // Open Graph consumers (WhatsApp, Facebook) want an absolute image URL. Keep the source
 // relative so the repo is host-agnostic, and inject the real one at build time.
 const siteUrl = (process.env.SITE_URL || 'https://hexera.vercel.app').replace(/\/$/, '');
 const indexPath = fileURLToPath(new URL('dist/index.html', import.meta.url));
 let html = await readFile(indexPath, 'utf8');
+
 const absolutise = (prop, path) => {
   html = html.replace(new RegExp(`(<meta (?:property|name)="${prop}" content=")${path}(")`), `$1${siteUrl}/${path}$2`);
 };
-absolutise('og:image', 'og.jpg');
+absolutise('og:image', 'og.jpg');   // the share card keeps its stable name: crawlers expect /og.jpg
 html = html.replace('</head>', `<link rel="canonical" href="${siteUrl}/">\n</head>`);
-await writeFile(indexPath, html);
+
+// Rewrite every reference to hashed media in index.html and app.js (string literals in LOOKS).
+// Longest path first, so a.webp is never replaced inside m-a.webp.
+for (const file of [indexPath, fileURLToPath(new URL('dist/app.js', import.meta.url))]) {
+  let text = file === indexPath ? html : await readFile(file, 'utf8');
+  for (const source of [...fingerprints.keys()].sort((a, b) => b.length - a.length)) {
+    text = text.split(source).join(fingerprints.get(source));
+  }
+  await writeFile(file, text);
+}
 
 console.log('Built HEXERA in dist (' + siteUrl + ')');
