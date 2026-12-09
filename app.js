@@ -8,6 +8,7 @@
   const MT = 32, MW = 1440, MH = 960;            // original plate geometry in frame px
   const modelAnchor = { x: MW / 2, y: 900 };    // keep the base of both outfits against the bottom of the scene
   const TW = 360, TH = 240;                       // trail buffer, same aspect as the model box
+  const CROWN = 40;                               // plate y of the top of her head, in both looks
   const clamp = (a, v, b) => Math.max(a, Math.min(b, v));
   let s = 1, fx = 0, fy = 0, k = 1, tier = "L", modelScale = .87, tagOffset = 0;
   const scaleModelPoint = (x, y, factor) => [modelAnchor.x + (x - modelAnchor.x) * factor, modelAnchor.y + (y - modelAnchor.y) * factor];
@@ -61,7 +62,7 @@
   // ink spans x 40–1400: the same left edge as the logo and hint, the same right edge as the copy card
   const TOP = 96, INKL = 40, INKW = 1360, WORD = "HEXERA";
   const F0 = { fs: 560, l: 70, t: 60 };
-  let ink = { l: 0, w: INKW / 560, top: .1 };
+  let ink = { l: 0, w: INKW / 560, top: .1, cap: .675 };
   function measureInk() {
     const c = document.createElement("canvas").getContext("2d");
     c.font = '900 100px "Anybody"'; c.fontStretch = "extra-expanded";   // Anybody 150 % width, 900 (owner: wide and heavy)
@@ -70,7 +71,7 @@
     wm.style.letterSpacing = ls + "em"; c.letterSpacing = ls * 100 + "px";
     m = c.measureText(WORD);
     const base = (100 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
-    ink = { l: -m.actualBoundingBoxLeft / 100, w: INKW / fs, top: (base - m.actualBoundingBoxAscent) / 100 };
+    ink = { l: -m.actualBoundingBoxLeft / 100, w: INKW / fs, top: (base - m.actualBoundingBoxAscent) / 100, cap: m.actualBoundingBoxAscent / 100 };
     F0.fs = fs; F0.l = INKL - ink.l * F0.fs; F0.t = TOP - ink.top * F0.fs;
     // glass tokens: one level (56 % down the caps), the label inset from F's left edge, the pass inset from N's right edge
     const capH = m.actualBoundingBoxAscent / 100, x = t => c.measureText(t).width / 100;
@@ -123,7 +124,16 @@
     }
     tagOffset = Math.max(0, (colR - fx) / s + 16 / s - 255);
     modelScale = tier === "P" ? .90 : .87;
-    const [modelLeft, modelTop] = scaleModelPoint(0, MT, modelScale);
+    let [modelLeft, modelTop] = scaleModelPoint(0, MT, modelScale);
+    // On a phone the copy card, the hint and the wordmark all stack above her, and the caps
+    // used to land across her face. Reserve the caps a clean band and move the figure down
+    // until her crown clears it — she is then cropped at the ankle, which reads as a
+    // foreground figure instead of a collision. Only ever moves her down, never up.
+    if (tier === "P") {
+      const crown = modelTop + CROWN * modelScale;
+      const clear = wmT + ink.cap * wmFs + 14;
+      if (crown < clear) modelTop += clear - crown;
+    }
     root.classList.toggle("narrow", (tier === "P" && vw < 640) || (tier === "S" && vw < 700));
     const v = { "--s": s, "--fx": fx, "--fy": fy, "--k": k, "--colw": colw, "--clx": clx, "--crx": crx, "--tagx": tagOffset, "--wmfs": wmFs, "--wml": wmL, "--wmt": wmT,
       "--model-left": modelLeft + "px", "--model-top": modelTop + "px", "--model-width": MW * modelScale + "px", "--model-height": MH * modelScale + "px" };
